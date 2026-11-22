@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslationService } from '../services/translation.service';
 
 @Component({
   selector: 'app-footer',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss']
 })

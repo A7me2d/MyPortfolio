@@ -1,25 +1,42 @@
-// Minimal SCSS for features not covered by Tailwind utilities
-
-// Line clamp for project descriptions
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.case-modal {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-width: thin;
+}
+.projects-surface {
+  background-image: linear-gradient(rgba(13, 17, 22, 0.88), rgba(13, 17, 22, 0.97)), url('../../assets/image/bg.jpg');
+  background-size: cover;
+  background-position: center top;
 }
 
-// Modal animation
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-50px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+.projects-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #a7abb5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, #60a5fa, transparent);
   }
 }
 
-.animate-modalSlideIn {
-  animation: modalSlideIn 0.3s ease;
+.projects-surface[dir='rtl'] .projects-section-label {
+  letter-spacing: normal;
+
+  &::after {
+    background: linear-gradient(to left, #60a5fa, transparent);
+  }
+}
+
+.projects-section-title {
+  margin: 1rem 0 0;
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: 700;
+  color: #eef6ff;
 }

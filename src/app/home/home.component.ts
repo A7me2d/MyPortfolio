@@ -1,21 +1,36 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import * as Aos from 'aos';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { ViewportScroller } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import { TranslationService } from '../services/translation.service';
+import { Subscription } from 'rxjs';
 
 
 
 @Component({
   selector: 'app-home',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss', './homestyle2.scss', './homestyle3.scss']
 })
-export class HomeComponent implements OnInit {
-  isLoading: boolean = true;
-  isHidden: boolean = false;
-  data: any[] = [];
-  words: string[] = ['Lets make magic ', 'Front-End | Angular ', 'Computer Science', 'Back-End | .NET'];
+export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+  @ViewChild('backgroundVideo')
+  set backgroundVideo(ref: ElementRef<HTMLVideoElement> | undefined) {
+    if (!ref) return;
+
+    const video = ref.nativeElement;
+    this.ngZone.runOutsideAngular(() => {
+      video.defaultMuted = true;
+      video.muted = true;
+      void video.play()?.catch(() => {
+        // Keep the background fallback if the browser blocks autoplay.
+      });
+    });
+  }
+
+  isCompactViewport = typeof window !== 'undefined' && window.innerWidth <= 1120;
+  words: string[] = [];
   currentText: string = '';
   wordIndex: number = 0;
   charIndex: number = 0;
@@ -24,50 +39,119 @@ export class HomeComponent implements OnInit {
   pauseDuration: number = 1000;
   isErasing: boolean = false;
   currentLang: string = 'en';
+  readonly showBackgroundVideo: boolean;
+  private languageSubscription?: Subscription;
+  private typingTimerIds: ReturnType<typeof setTimeout>[] = [];
+  private destroyed = false;
+  private readonly reduceMotion = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private parallaxElement?: HTMLElement;
+  private scrollFrame: number | null = null;
+  private resizeFrame: number | null = null;
+  private tiltCard?: HTMLElement;
+  private readonly onWindowScroll = (): void => {
+    if (this.reduceMotion || this.scrollFrame !== null) return;
 
-  constructor(private http: HttpClient, private viewportScroller: ViewportScroller, private translationService: TranslationService) {
-    this.translationService.lang$.subscribe(lang => {
+    this.scrollFrame = window.requestAnimationFrame(() => {
+      this.scrollFrame = null;
+      if (!this.destroyed && this.parallaxElement) {
+        this.parallaxElement.style.transform = `translateY(${window.scrollY * 0.5}px)`;
+      }
+    });
+  };
+  private readonly onWindowResize = (): void => {
+    if (this.resizeFrame !== null) return;
+
+    this.resizeFrame = window.requestAnimationFrame(() => {
+      this.resizeFrame = null;
+      const isCompactViewport = window.innerWidth <= 1120;
+      if (isCompactViewport !== this.isCompactViewport && !this.destroyed) {
+        this.ngZone.run(() => {
+          this.isCompactViewport = isCompactViewport;
+        });
+      }
+    });
+  };
+  private readonly onTiltMove = (event: MouseEvent): void => {
+    if (!this.tiltCard || this.reduceMotion) return;
+    const rect = this.tiltCard.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    this.tiltCard.style.transform = `rotateX(${(y / rect.height) * 12}deg) rotateY(${(x / rect.width) * 12}deg)`;
+  };
+  private readonly onTiltLeave = (): void => {
+    if (this.tiltCard) this.tiltCard.style.transform = 'rotateX(0) rotateY(0)';
+  };
+
+  constructor(
+    private viewportScroller: ViewportScroller,
+    private translationService: TranslationService,
+    private ngZone: NgZone
+  ) {
+    this.showBackgroundVideo = !this.reduceMotion;
+    this.languageSubscription = this.translationService.lang$.subscribe(lang => {
       this.currentLang = lang;
+      this.words = lang === 'ar'
+        ? ['مطوّر Full-Stack متخصص في Angular', 'صانع Openzero']
+        : ['Full-Stack Developer specializing in Angular', 'Creator of Openzero'];
+      this.wordIndex = 0;
+      this.charIndex = 0;
+      this.isErasing = false;
+      this.clearTypingTimers();
+      this.currentText = this.reduceMotion ? this.words[0] : '';
+      if (!this.reduceMotion) this.typeEffect();
     });
   }
 
   ngOnInit(): void {
-    Aos.init();
-    this.loadData();
     this.viewportScroller.scrollToPosition([0, 0]);
-    this.hideVideosBasedOnScreenWidth();
-    this.typeEffect();
-    this.initParallaxEffect();
-  }
 
-  loadData(): void {
-    this.isLoading = true;
-    setTimeout(() => {
-      this.isHidden = true;
-      setTimeout(() => {
-        this.isLoading = false;
-        this.isHidden = false;
-      }, 1000);
-    }, 4000);
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any): void {
-    this.hideVideosBasedOnScreenWidth();
-  }
-
-  hideVideosBasedOnScreenWidth(): void {
-    const width = window.innerWidth;
-    const video2 = document.getElementById('one');
-    const video1 = document.getElementById('two');
-
-    if (width <= 1120) {
-      video1?.classList.remove('d-none');
-      video2?.classList.add('d-none');
-    } else {
-      video1?.classList.add('d-none');
-      video2?.classList.remove('d-none');
+    if (typeof window !== 'undefined') {
+      this.ngZone.runOutsideAngular(() => {
+        if (!this.reduceMotion) Aos.init();
+        this.parallaxElement = document.querySelector<HTMLElement>('.parallax-background') ?? undefined;
+        window.addEventListener('scroll', this.onWindowScroll, { passive: true });
+        window.addEventListener('resize', this.onWindowResize, { passive: true });
+      });
     }
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.clearAllTimers();
+    this.languageSubscription?.unsubscribe();
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('scroll', this.onWindowScroll);
+      window.removeEventListener('resize', this.onWindowResize);
+      if (this.scrollFrame !== null) window.cancelAnimationFrame(this.scrollFrame);
+      if (this.resizeFrame !== null) window.cancelAnimationFrame(this.resizeFrame);
+    }
+    this.tiltCard?.removeEventListener('mousemove', this.onTiltMove);
+    this.tiltCard?.removeEventListener('mouseleave', this.onTiltLeave);
+  }
+
+  private schedule(
+    callback: () => void,
+    delay: number,
+    timers: ReturnType<typeof setTimeout>[]
+  ): void {
+    const timerId = setTimeout(() => {
+      const index = timers.indexOf(timerId);
+      if (index !== -1) timers.splice(index, 1);
+      if (!this.destroyed) callback();
+    }, delay);
+    timers.push(timerId);
+  }
+
+  private clearTypingTimers(): void {
+    this.typingTimerIds.forEach(timerId => clearTimeout(timerId));
+    this.typingTimerIds = [];
+  }
+
+  private clearAllTimers(): void {
+    this.clearTypingTimers();
   }
 
   typeEffect(): void {
@@ -77,7 +161,7 @@ export class HomeComponent implements OnInit {
       this.charIndex++;
       if (this.charIndex === currentWord.length) {
         this.isErasing = true;
-        setTimeout(() => this.typeEffect(), this.pauseDuration);
+        this.schedule(() => this.typeEffect(), this.pauseDuration, this.typingTimerIds);
         return;
       }
     } else {
@@ -88,54 +172,28 @@ export class HomeComponent implements OnInit {
         this.wordIndex = (this.wordIndex + 1) % this.words.length;
       }
     }
-    setTimeout(() => this.typeEffect(), this.isErasing ? this.erasingSpeed : this.typingSpeed);
+    this.schedule(
+      () => this.typeEffect(),
+      this.isErasing ? this.erasingSpeed : this.typingSpeed,
+      this.typingTimerIds
+    );
   }
 
-  @HostListener('window:scroll', [])
-  onScroll(): void {
-    const scrollPosition = window.scrollY;
-    const parallaxElement = document.querySelector('.parallax-background') as HTMLElement;
-    if (parallaxElement) {
-      parallaxElement.style.transform = `translateY(${scrollPosition * 0.5}px)`;
-    }
+  ngAfterViewInit(): void {
+    const card = document.querySelector('.card') as HTMLElement | null;
+    if (!card) return;
+
+    this.tiltCard = card;
+    if (this.reduceMotion) return;
+    this.ngZone.runOutsideAngular(() => {
+      card.addEventListener('mousemove', this.onTiltMove);
+      card.addEventListener('mouseleave', this.onTiltLeave);
+    });
   }
 
-  initParallaxEffect(): void {
-    const parallaxElement = document.querySelector('.parallax-background') as HTMLElement;
-    if (parallaxElement) {
-      parallaxElement.style.transition = 'transform 0.1s ease-out';
-    }
+  t(key: string): string {
+    return this.translationService.getTranslation(key);
   }
-
-ngAfterViewInit(): void {
-  this.initTiltEffect();
-}
-
-initTiltEffect(): void {
-  const card = document.querySelector('.card') as HTMLElement;
-
-  if (!card) return;
-
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-
-    const rotateX = (y / rect.height) * 70; // الحد الأقصى 15 درجة مع التأثير العكسي عند التحريك لأعلى أو لأسفل
-
-    const rotateY = (x / rect.width) * 70; // الحد الأقصى 15 درجة
-
-    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = `rotateX(0) rotateY(0)`;
-  });
-}
-
-t(key: string): string {
-  return this.translationService.getTranslation(key);
-}
 
 
 }

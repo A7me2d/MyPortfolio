@@ -1,4 +1,5 @@
-<nav class="navbar navbar-expand-sm navbar-dark fixed-top" [class.scrolled]="isScrolled">
+<nav class="navbar navbar-expand-sm navbar-dark fixed-top" [class.scrolled]="isScrolled"
+    [attr.aria-label]="currentLang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'">
     <div class="container">
         <!-- Enhanced Brand -->
         <a class="navbar-brand" href="#">
@@ -9,7 +10,10 @@
         </a>
 
         <!-- Enhanced Mobile Toggle -->
-        <button class="navbar-toggle-btn d-lg-none" type="button" (click)="toggleMobileMenu()" aria-label="Toggle navigation">
+        <button class="navbar-toggle-btn d-md-none" type="button" (click)="toggleMobileMenu()"
+            [attr.aria-label]="currentLang === 'ar' ? 'فتح أو إغلاق قائمة التنقل' : 'Toggle navigation menu'"
+            aria-controls="primary-navigation"
+            [attr.aria-expanded]="!isCollapsed && isMobile">
             <span class="hamburger" [class.active]="!isCollapsed">
                 <span></span>
                 <span></span>
@@ -18,7 +22,8 @@
         </button>
 
         <!-- Enhanced Navigation -->
-        <div class="navbar-collapse" [class.show]="!isCollapsed && isMobile">
+        <div id="primary-navigation" class="navbar-collapse" [class.show]="!isCollapsed && isMobile"
+            [attr.inert]="isMobile && isCollapsed ? '' : null">
             <!-- Search Bar -->
             <!-- <div class="search-container" [class.active]="isSearchActive">
                 <input type="text" [placeholder]="t('navbar.search')" (keyup)="filterNavItems($event)">
@@ -30,7 +35,7 @@
             <!-- Nav Links -->
             <ul class="navbar-nav m-auto mt-2 mt-lg-0">
                 <li class="nav-item" *ngFor="let item of navItems">
-                    <a class="nav-link" [routerLink]="item.link" routerLinkActive="active">
+                    <a class="nav-link" [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page">
                         <i class="nav-icon" [class]="item.icon"></i>
                         <span>{{ t(item.label) }}</span>
                     </a>
@@ -45,22 +50,24 @@
                 </button> -->
 
                 <!-- GitHub Link -->
-                <a href="https://github.com/A7me2d" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
+                <a href="https://github.com/A7me2d" class="github-link" target="_blank" rel="noopener noreferrer"
+                    [attr.aria-label]="currentLang === 'ar' ? 'ملف أحمد هاني على GitHub' : 'Ahmed Hany on GitHub'">
                     <i class="fa-brands fa-github"></i>
                     <span class="tooltip">View on GitHub</span>
                 </a>
 
                 <!-- Language Toggle -->
-                <!-- <div class="lang-toggle">
-                    <button class="lang-btn" [class.active]="currentLang === 'en'" (click)="switchLanguage('en')" aria-label="Switch to English">
-                        <span class="lang-icon">🇬🇧</span>
-                        <span>EN</span>
+                <div class="lang-toggle" role="group"
+                    [attr.aria-label]="currentLang === 'ar' ? 'اختيار لغة الموقع' : 'Choose site language'">
+                    <button class="lang-btn" type="button" [class.active]="currentLang === 'ar'"
+                        [attr.aria-pressed]="currentLang === 'ar'" (click)="switchLanguage('ar')">
+                        <span>العربية</span>
                     </button>
-                    <button class="lang-btn" [class.active]="currentLang === 'ar'" (click)="switchLanguage('ar')" aria-label="Switch to Arabic">
-                        <span class="lang-icon">🇸🇦</span>
-                        <span>AR</span>
+                    <button class="lang-btn" type="button" [class.active]="currentLang === 'en'"
+                        [attr.aria-pressed]="currentLang === 'en'" (click)="switchLanguage('en')">
+                        <span>English</span>
                     </button>
-                </div> -->
+                </div>
             </div>
         </div>
     </div>

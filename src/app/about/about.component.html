@@ -24,18 +24,15 @@
         <div class="about-hero">
             <div class="profile-card">
                 <div class="profile-image-wrapper">
-                    <img src="assets/image/2.jpg" alt="Profile" class="profile-image">
+                    <img src="assets/image/2.jpg" alt="Profile" class="profile-image" width="1242" height="1570" decoding="async">
                     <div class="profile-glow"></div>
                 </div>
                 <div class="social-links">
                     <a href="https://github.com/A7me2d" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
                     </a>
-                    <a href="#" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/ahmed-hany-03b643291/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="#" class="social-link" aria-label="Twitter">
-                        <i class="fa-brands fa-twitter"></i>
                     </a>
                 </div>
             </div>
@@ -55,16 +52,18 @@
         <div class="info-section">
             <h3 class="section-heading">{{ t('about.personalInfo') }}</h3>
             <div class="info-grid">
-                <div class="info-card" *ngFor="let info of personalInfo" (click)="copyToClipboard(info.value)">
-                    <div class="info-icon">
-                        <i [class]="info.icon"></i>
-                    </div>
-                    <div class="info-content">
-                        <span class="info-label">{{ t(info.label) }}</span>
-                        <span class="info-value">{{ t(info.value) }}</span>
-                        <i class="fa-regular fa-copy copy-icon"></i>
-                    </div>
-                </div>
+                    <ng-container *ngFor="let info of personalInfo">
+                    <button type="button" class="info-card" *ngIf="t(info.value).trim()" (click)="copyToClipboard(info.value)">
+                        <div class="info-icon">
+                            <i [class]="info.icon"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">{{ t(info.label) }}</span>
+                            <span class="info-value">{{ t(info.value) }}</span>
+                            <i class="fa-regular fa-copy copy-icon"></i>
+                        </div>
+                    </button>
+                    </ng-container>
             </div>
         </div>
 
@@ -84,11 +83,11 @@
                         </div>
                         <div class="skill-info">
                             <span class="skill-name">{{ skill.name }}</span>
-                            <span class="skill-percentage">{{ skill.percentage }}%</span>
+                            <span *ngIf="skill.percentage !== undefined" class="skill-percentage">{{ skill.percentage }}%</span>
                         </div>
                     </div>
-                    <div class="skill-progress">
-                        <div class="progress-bar" [style.width.%]="skill.percentage"></div>
+                    <div *ngIf="skill.percentage !== undefined" class="skill-progress" aria-hidden="true">
+                        <div class="skill-progress-fill" [style.width.%]="skill.percentage"></div>
                     </div>
                 </div>
             </div>
@@ -101,7 +100,7 @@
                 <div class="timeline-item" *ngFor="let exp of experiences" data-aos="fade-left">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">{{ t(exp.date) }}</span>
+                        <span class="timeline-date" *ngIf="t(exp.date).trim()">{{ t(exp.date) }}</span>
                         <h4 class="timeline-title">{{ t(exp.title) }}</h4>
                         <p class="timeline-company">{{ t(exp.company) }}</p>
                         <p class="timeline-description">{{ t(exp.description) }}</p>
@@ -117,28 +116,24 @@
                 <div class="timeline-item" *ngFor="let edu of education" data-aos="fade-left">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">{{ edu.date }}</span>
-                        <h4 class="timeline-title">{{ edu.degree }}</h4>
-                        <p class="timeline-company">{{ edu.institution }}</p>
-                        <p class="timeline-description">{{ edu.description }}</p>
+                        <span class="timeline-date">{{ currentLang === 'ar' ? edu.dateAr : edu.dateEn }}</span>
+                        <h4 class="timeline-title">{{ currentLang === 'ar' ? edu.degreeAr : edu.degreeEn }}</h4>
+                        <p class="timeline-company">{{ currentLang === 'ar' ? edu.institutionAr : edu.institutionEn }}</p>
+                        <p class="timeline-description" *ngIf="edu.description">{{ edu.description }}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Achievements Section -->
-        <div class="achievements-section">
+        <section class="achievements-section">
             <h3 class="section-heading">{{ t('about.achievements') }}</h3>
             <div class="achievements-grid">
-                <div class="achievement-card" *ngFor="let achievement of achievements" data-aos="zoom-in">
-                    <div class="achievement-icon">
-                        <i [class]="achievement.icon"></i>
-                    </div>
-                    <h4 class="achievement-title">{{ achievement.title }}</h4>
-                    <p class="achievement-description">{{ achievement.description }}</p>
-                    <span class="achievement-date">{{ achievement.date }}</span>
-                </div>
+                <article class="achievement-card" *ngFor="let achievement of achievements">
+                    <div class="achievement-icon" aria-hidden="true"><i [class]="achievement.icon"></i></div>
+                    <h4 class="achievement-title">{{ currentLang === 'ar' ? achievement.titleAr : achievement.titleEn }}</h4>
+                    <p class="achievement-description">{{ currentLang === 'ar' ? achievement.descriptionAr : achievement.descriptionEn }}</p>
+                </article>
             </div>
-        </div>
+        </section>
     </div>
 </div>

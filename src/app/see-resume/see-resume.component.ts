@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import * as Aos from 'aos';
 import { ViewportScroller } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -6,6 +6,8 @@ import { TranslationService } from '../services/translation.service';
 
 @Component({
   selector: 'app-see-resume',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './see-resume.component.html',
   styleUrls: ['./see-resume.component.scss']
 })

@@ -1,145 +1,117 @@
-<div id="projects" class="relative min-h-screen pt-[120px] pb-[100px] bg-cover bg-fixed bg-center text-white" [style.background-image]="'url(../../assets/image/bg.jpg)'">
-    <!-- Overlay gradient -->
-    <div class="absolute inset-0 bg-gradient-to-b from-[rgba(26,25,25,0.9)] to-[rgba(26,25,25,0.95)] z-0"></div>
+<main id="projects" class="projects-surface relative min-h-screen overflow-hidden bg-[#0d1116] pb-24 pt-28 text-white" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(192,132,252,0.12),transparent_48%)]"></div>
+  <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <header class="mx-auto mb-10 max-w-3xl text-center">
+      <p class="projects-section-label">{{ t('projects.title') }}</p>
+      <h1 class="projects-section-title">{{ t('projects.subtitle') }}</h1>
+    </header>
 
-    <div class="relative z-10 px-8 md:px-16 lg:px-32">
-        <!-- Header Section -->
-        <div class="text-center mb-12">
-            <p class="section-label inline-flex items-center gap-2 text-[14px] font-medium tracking-[2px] uppercase text-gray-400 font-['Poppins',sans-serif] after:content-[''] after:block after:w-[60px] after:h-[2px] after:bg-gradient-to-r after:from-[rgb(96,165,250)] after:to-transparent">
-                {{ t('projects.title') }}
-            </p>
-            <h1 class="section-title text-[3rem] font-bold my-4 bg-gradient-to-br from-white to-[rgb(96,165,250)] bg-clip-text text-transparent">
-                {{ t('projects.subtitle') }}
-            </h1>
-            
-            <!-- Search and Filter -->
-            <div class="flex flex-col gap-6 max-w-[800px] mx-auto md:flex-row md:items-center md:justify-between">
-                <div class="relative flex-1">
-                    <input type="text" [placeholder]="t('projects.searchPlaceholder')" (keyup)="searchProjects($event)" class="w-full py-4 pr-12 pl-4 border-2 border-white/20 rounded-[50px] bg-white/5 text-white text-base transition-all duration-300 placeholder:text-white/50 focus:outline-none focus:border-[rgb(96,165,250)] focus:shadow-[0_0_20px_rgba(96,165,250,0.3)]">
-                    <i class="fa-solid fa-magnifying-glass absolute right-6 top-1/2 -translate-y-1/2 text-white/50 text-[1.2rem]"></i>
-                </div>
-                <div class="flex gap-2 flex-wrap justify-center">
-                    <button class="filter-btn py-3 px-6 border-2 border-white/20 rounded-[25px] bg-transparent text-white/70 text-sm font-semibold cursor-pointer transition-all duration-300 hover:border-[rgb(96,165,250)] hover:text-[rgb(96,165,250)]" [class.active]="activeFilter === 'all'" [class.bg-gradient-to-br]="activeFilter === 'all'" [class.from-rgb-96-165-250]="activeFilter === 'all'" [class.to-rgb-192-132-252]="activeFilter === 'all'" [class.border-transparent]="activeFilter === 'all'" [class.text-white]="activeFilter === 'all'" [class.shadow-lg]="activeFilter === 'all'" (click)="filterProjects('all')">
-                        {{ t('projects.all') }}
-                    </button>
-                    <button class="filter-btn py-3 px-6 border-2 border-white/20 rounded-[25px] bg-transparent text-white/70 text-sm font-semibold cursor-pointer transition-all duration-300 hover:border-[rgb(96,165,250)] hover:text-[rgb(96,165,250)]" [class.active]="activeFilter === 'ecommerce'" [class.bg-gradient-to-br]="activeFilter === 'ecommerce'" [class.from-rgb-96-165-250]="activeFilter === 'ecommerce'" [class.to-rgb-192-132-252]="activeFilter === 'ecommerce'" [class.border-transparent]="activeFilter === 'ecommerce'" [class.text-white]="activeFilter === 'ecommerce'" [class.shadow-lg]="activeFilter === 'ecommerce'" (click)="filterProjects('ecommerce')">
-                        {{ t('projects.ecommerce') }}
-                    </button>
-                    <button class="filter-btn py-3 px-6 border-2 border-white/20 rounded-[25px] bg-transparent text-white/70 text-sm font-semibold cursor-pointer transition-all duration-300 hover:border-[rgb(96,165,250)] hover:text-[rgb(96,165,250)]" [class.active]="activeFilter === 'tools'" [class.bg-gradient-to-br]="activeFilter === 'tools'" [class.from-rgb-96-165-250]="activeFilter === 'tools'" [class.to-rgb-192-132-252]="activeFilter === 'tools'" [class.border-transparent]="activeFilter === 'tools'" [class.text-white]="activeFilter === 'tools'" [class.shadow-lg]="activeFilter === 'tools'" (click)="filterProjects('tools')">
-                        {{ t('projects.tools') }}
-                    </button>
-                    <button class="filter-btn py-3 px-6 border-2 border-white/20 rounded-[25px] bg-transparent text-white/70 text-sm font-semibold cursor-pointer transition-all duration-300 hover:border-[rgb(96,165,250)] hover:text-[rgb(96,165,250)]" [class.active]="activeFilter === 'webapps'" [class.bg-gradient-to-br]="activeFilter === 'webapps'" [class.from-rgb-96-165-250]="activeFilter === 'webapps'" [class.to-rgb-192-132-252]="activeFilter === 'webapps'" [class.border-transparent]="activeFilter === 'webapps'" [class.text-white]="activeFilter === 'webapps'" [class.shadow-lg]="activeFilter === 'webapps'" (click)="filterProjects('webapps')">
-                        {{ t('projects.webapps') }}
-                    </button>
-                </div>
+    <section aria-label="Project search and filters" class="mb-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <label class="relative block w-full lg:max-w-md">
+        <span class="sr-only">{{ t('projects.searchPlaceholder') }}</span>
+        <i class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 -translate-y-1/2 text-white/45" [class.right-4]="currentLang === 'ar'" [class.left-4]="currentLang !== 'ar'"></i>
+        <input type="search" [placeholder]="t('projects.searchPlaceholder')" [value]="searchTerm" (input)="searchProjects($event)"
+          class="w-full rounded-full border border-white/10 bg-white/[0.045] py-3.5 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-[#60a5fa]/70 focus:ring-2 focus:ring-[#60a5fa]/15"
+          [class.pr-11]="currentLang === 'ar'" [class.pl-11]="currentLang !== 'ar'">
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="currentLang === 'ar' ? 'تصفية المشاريع' : 'Filter projects'">
+      <button *ngFor="let filter of filterOptions; trackBy: trackFilter" type="button" (click)="filterProjects(filter)" [attr.aria-pressed]="activeFilter === filter"
+          class="rounded-full border px-4 py-2 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa]"
+          [ngClass]="activeFilter === filter ? 'border-[#60a5fa] bg-[#60a5fa] text-[#0d1116]' : 'border-white/15 text-white/70 hover:border-white/40'">
+          {{ filter === 'professional' || filter === 'personal' ? label(filter) : t('projects.' + filter) }}
+        </button>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+      <article *ngFor="let project of filteredProjects; trackBy: trackProject" data-aos="fade-up"
+        class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141a20] transition duration-300 hover:-translate-y-1 hover:border-[#60a5fa]/35 hover:shadow-[0_22px_70px_rgba(0,0,0,0.28)]"
+        [ngClass]="project.featured ? 'md:col-span-2 xl:col-span-2' : ''">
+        <div class="relative flex h-44 items-center justify-center overflow-hidden border-b border-white/[0.07] bg-[#10171b]" [ngClass]="project.featured ? 'md:h-56' : ''">
+          <ng-container *ngIf="project.image; else textVisual">
+            <img [src]="project.image" [alt]="text(project, 'title')" loading="lazy" decoding="async" width="640" height="360" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]">
+          </ng-container>
+          <ng-template #textVisual>
+            <div class="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(96,165,250,0.14),transparent_55%),#10171b]">
+              <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#60a5fa]/20 bg-[#60a5fa]/[0.07] text-3xl text-[#bfdbfe]" [class.h-24]="project.featured" [class.w-24]="project.featured" [class.text-4xl]="project.featured">
+                <i [class]="project.icon || 'fa-solid fa-code'" aria-hidden="true"></i>
+              </div>
+              <span *ngIf="project.featured" class="absolute bottom-4 text-xs uppercase tracking-[0.25em] text-[#8ba39f]">{{ currentLang === 'ar' ? 'Openzero / مشروع شخصي' : 'Openzero / Personal project' }}</span>
             </div>
+          </ng-template>
+          <span class="absolute top-4 rounded-full border border-white/10 bg-[#0d1116]/80 px-3 py-1 text-xs text-white/75 backdrop-blur" [class.right-4]="currentLang === 'ar'" [class.left-4]="currentLang !== 'ar'">
+            {{ project.ownership ? label(project.ownership) : t(project.category) }}
+          </span>
         </div>
 
-        <!-- Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-8 mb-12">
-            <div class="group bg-white/5 border border-white/10 rounded-[20px] overflow-hidden transition-all duration-300 relative hover:-translate-y-2.5 hover:border-[rgb(96,165,250)] hover:shadow-[0_20px_40px_rgba(96,165,250,0.3)]" *ngFor="let project of filteredProjects" [attr.data-category]="project.category" data-aos="fade-up">
-                <!-- Project Image -->
-                <div class="relative w-full h-[200px] overflow-hidden">
-                    <img [src]="project.image" [alt]="project.title" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[rgba(10,10,10,0.7)] to-[rgba(96,165,250,0.8)] flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
-                        <div class="translate-y-5 transition-all duration-300 group-hover:translate-y-0">
-                            <button class="btn-view-details py-3 px-6 border-2 border-white/20 rounded-[25px] bg-transparent text-white/70 text-sm font-semibold cursor-pointer transition-all duration-300 hover:border-[rgb(96,165,250)] hover:text-[rgb(96,165,250)]" (click)="openProjectDetails(project)">
-                                <i class="fa-solid fa-eye"></i>
-                                {{ t('projects.viewDetails') }}
-                            </button>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4">
-                        <span class="category-badge py-2 px-4 bg-gradient-to-br from-[rgb(96,165,250)] to-[rgb(192,132,252)] rounded-[20px] text-xs font-semibold text-white shadow-lg">
-                            {{ t(project.category) }}
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Project Content -->
-                <div class="p-6">
-                    <h3 class="text-[1.5rem] font-bold text-white mb-4 font-['Merienda',cursive]">
-                        {{ t(project.titleKey) }}
-                    </h3>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-tag py-1.5 px-3 bg-white/10 rounded-[15px] text-xs text-white/80 flex items-center gap-1.5 transition-all duration-300 hover:bg-[rgb(96,165,250)/20] hover:text-[rgb(96,165,250)]" *ngFor="let tech of project.technologies">
-                            <i [class]="tech.icon"></i>
-                            {{ tech.name }}
-                        </span>
-                    </div>
-                    <p class="project-description text-[0.95rem] text-white/70 leading-relaxed mb-6 line-clamp-3">
-                        {{ t(project.descriptionKey) }}
-                    </p>
-                    
-                    <!-- Project Actions -->
-                    <div class="flex gap-3 flex-wrap">
-                        <a *ngIf="project.github" [href]="project.github" class="btn-project btn-github flex-1 min-w-[120px] py-3 px-4 border-none rounded-[25px] text-sm font-semibold cursor-pointer transition-all duration-300 text-decoration-none inline-flex items-center justify-center gap-2 bg-white/10 text-white/80 border border-white/20 hover:bg-[#333] hover:text-white hover:-translate-y-0.75 hover:shadow-[0_5px_15px_rgba(0,0,0,0.3)]" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github"></i>
-                            {{ t('projects.github') }}
-                        </a>
-                        <a *ngIf="project.live" [href]="project.live" class="btn-project btn-live flex-1 min-w-[120px] py-3 px-4 border-none rounded-[25px] text-sm font-semibold cursor-pointer transition-all duration-300 text-decoration-none inline-flex items-center justify-center gap-2 bg-gradient-to-br from-[rgb(96,165,250)] to-[rgb(192,132,252)] text-white shadow-lg hover:-translate-y-0.75 hover:shadow-[0_8px_25px_rgba(240,90,127,0.5)]" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-solid fa-external-link-alt"></i>
-                            {{ t('projects.live') }}
-                        </a>
-                        <a *ngIf="project.security" href="#" class="btn-project btn-security flex-1 min-w-[120px] py-3 px-4 border-none rounded-[25px] text-sm font-semibold cursor-pointer transition-all duration-300 text-decoration-none inline-flex items-center justify-center gap-2 bg-white/10 text-white/80 border border-white/20 hover:bg-[rgb(96,165,250)/20] hover:text-[rgb(96,165,250)] hover:-translate-y-0.75">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            {{ t('projects.security') }}
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- No Results Message -->
-        <div class="text-center py-16 px-8 text-white/50" *ngIf="filteredProjects.length === 0">
-            <i class="fa-solid fa-folder-open text-[4rem] mb-4 text-white/30"></i>
-            <p class="text-[1.2rem] m-0">{{ t('projects.noResults') }}</p>
-        </div>
-    </div>
-
-    <!-- Project Details Modal -->
-    <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-[10000] opacity-0 pointer-events-none transition-all duration-300" [class.opacity-100]="isModalOpen" [class.pointer-events-auto]="isModalOpen" (click)="closeModal()">
-        <div class="modal-content bg-gradient-to-b from-[#0a0a0a] to-[#0a0a0a] rounded-[20px] max-w-[800px] w-[90%] max-h-[90vh] overflow-y-auto relative shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/10 animate-modalSlideIn" (click)="$event.stopPropagation()">
-            <button class="modal-close absolute top-4 right-4 w-10 h-10 border-none rounded-[50%] bg-white/10 text-white/70 cursor-pointer transition-all duration-300 flex items-center justify-center text-[1.2rem] hover:bg-[rgb(96,165,250)] hover:text-white hover:rotate-90" (click)="closeModal()">
-                <i class="fa-solid fa-times"></i>
+        <div class="flex flex-1 flex-col p-5 sm:p-6">
+          <h2 class="mb-2 text-xl font-semibold tracking-tight text-white">{{ text(project, 'title') }}</h2>
+          <p class="mb-5 text-sm leading-6 text-white/60">{{ text(project, 'summary') }}</p>
+          <div *ngIf="project.technologies.length" class="mb-5 flex flex-wrap gap-2">
+            <span *ngFor="let tech of project.technologies; trackBy: trackTechnology" class="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.035] px-2.5 py-1.5 text-xs text-white/65">
+              <i [class]="tech.icon" aria-hidden="true"></i>{{ tech.name }}
+            </span>
+          </div>
+          <div class="mt-auto flex flex-wrap gap-3 pt-2">
+            <button type="button" (click)="openProjectDetails(project)" class="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/80 transition hover:border-[#60a5fa]/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60a5fa]">
+              <i class="fa-regular fa-rectangle-list me-2" aria-hidden="true"></i>{{ t('projects.viewDetails') }}
             </button>
-            <div class="p-8">
-                <div class="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mb-8">
-                    <img *ngFor="let img of selectedProject?.gallery" [src]="img" [alt]="selectedProject?.title" class="w-full rounded-[10px] aspect-video object-cover">
-                </div>
-                <div class="modal-info">
-                    <h2 class="text-[2rem] font-bold text-white mb-2 font-['Merienda',cursive]">
-                        {{ selectedProject ? t(selectedProject.titleKey) : '' }}
-                    </h2>
-                    <div class="mb-6">
-                        <span class="category-badge py-2 px-4 bg-gradient-to-br from-[rgb(96,165,250)] to-[rgb(192,132,252)] rounded-[20px] text-sm font-semibold text-white">
-                            {{ selectedProject ? t(selectedProject.category) : '' }}
-                        </span>
-                    </div>
-                    <p class="text-base text-white/80 leading-relaxed mb-8">
-                        {{ selectedProject ? t(selectedProject.descriptionKey) : '' }}
-                    </p>
-                    <div class="mb-8">
-                        <h4 class="text-[1.2rem] font-semibold text-white mb-4">{{ t('projects.techStack') }}</h4>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="tech-item py-2 px-4 bg-white/10 rounded-[15px] text-sm text-white/80 flex items-center gap-2" *ngFor="let tech of selectedProject?.technologies">
-                                <i [class]="tech.icon" class="text-[rgb(96,165,250)]"></i>
-                                {{ tech.name }}
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <a *ngIf="selectedProject && selectedProject.github" [href]="selectedProject.github" class="btn-modal btn-github flex-1 py-4 px-8 border-none rounded-[25px] text-base font-semibold cursor-pointer transition-all duration-300 text-decoration-none inline-flex items-center justify-center gap-2 bg-white/10 text-white/80 border border-white/20 hover:bg-[#333] hover:text-white" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github"></i>
-                            {{ t('projects.github') }}
-                        </a>
-                        <a *ngIf="selectedProject && selectedProject.live" [href]="selectedProject.live" class="btn-modal btn-live flex-1 py-4 px-8 border-none rounded-[25px] text-base font-semibold cursor-pointer transition-all duration-300 text-decoration-none inline-flex items-center justify-center gap-2 bg-gradient-to-br from-[rgb(96,165,250)] to-[rgb(192,132,252)] text-white shadow-lg hover:-translate-y-0.75 hover:shadow-[0_8px_25px_rgba(240,90,127,0.5)]" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-solid fa-external-link-alt"></i>
-                            {{ t('projects.live') }}
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <a *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-[#60a5fa] px-4 py-2.5 text-sm font-semibold text-[#0d1116] transition hover:bg-[#93c5fd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa]">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>{{ linkText(project) }}
+            </a>
+            <a *ngIf="project.live" [href]="project.live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/80 transition hover:border-white/35 hover:text-white">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{{ t('projects.live') }}
+            </a>
+          </div>
         </div>
+      </article>
+    </section>
+
+    <div *ngIf="filteredProjects.length === 0" class="rounded-2xl border border-dashed border-white/15 py-16 text-center text-white/55">
+      <i class="fa-regular fa-folder-open mb-4 text-3xl" aria-hidden="true"></i>
+      <p>{{ t('projects.noResults') }}</p>
     </div>
-</div>
+  </div>
+
+  <div *ngIf="isModalOpen && selectedProject" class="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="presentation" (click)="closeModal()">
+    <section class="case-modal relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#12181e] p-6 shadow-2xl sm:p-9" role="dialog" aria-modal="true" [attr.aria-label]="text(selectedProject, 'title')" (click)="$event.stopPropagation()">
+      <button #modalCloseButton type="button" (click)="closeModal()" class="absolute top-4 rounded-full border border-white/10 p-2.5 text-white/65 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60a5fa]" [class.right-4]="currentLang === 'ar'" [class.left-4]="currentLang !== 'ar'" [attr.aria-label]="currentLang === 'ar' ? 'إغلاق' : 'Close'">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div *ngIf="selectedProject.gallery?.length" class="mb-7 grid gap-3 sm:grid-cols-2">
+        <img *ngFor="let img of selectedProject.gallery; trackBy: trackGalleryImage" [src]="img" [alt]="text(selectedProject, 'title')" loading="lazy" decoding="async" width="640" height="360" class="aspect-video w-full rounded-xl object-cover">
+      </div>
+      <div *ngIf="!selectedProject.gallery?.length" class="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#60a5fa]/[0.08] text-3xl text-[#bfdbfe]">
+        <i [class]="selectedProject.icon || 'fa-solid fa-code'" aria-hidden="true"></i>
+      </div>
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#60a5fa]">{{ selectedProject.ownership ? label(selectedProject.ownership) : t(selectedProject.category) }}</p>
+      <h2 class="mb-3 pe-10 text-2xl font-bold sm:text-3xl">{{ text(selectedProject, 'title') }}</h2>
+      <p class="mb-8 max-w-2xl leading-7 text-white/65">{{ text(selectedProject, 'summary') }}</p>
+
+      <ng-container *ngIf="selectedProject.caseStudy; else legacyDetails">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div *ngFor="let field of caseStudyFields; trackBy: trackFilter" class="border-t border-white/10 pt-4" [ngClass]="field === 'work' ? 'sm:col-span-2' : ''">
+            <h3 class="mb-2 text-sm font-semibold text-[#bfdbfe]">{{ label(field) }}</h3>
+            <p class="text-sm leading-6 text-white/70">{{ text(selectedProject, field) }}</p>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #legacyDetails>
+        <div *ngIf="selectedProject.technologies.length" class="border-t border-white/10 pt-5">
+          <h3 class="mb-3 text-sm font-semibold text-white/80">{{ t('projects.techStack') }}</h3>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let tech of selectedProject.technologies; trackBy: trackTechnology" class="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white/70">{{ tech.name }}</span>
+          </div>
+        </div>
+      </ng-template>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a *ngIf="selectedProject.github" [href]="selectedProject.github" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-[#60a5fa] px-4 py-3 text-sm font-semibold text-[#0d1116]">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>{{ linkText(selectedProject) }}
+        </a>
+        <a *ngIf="selectedProject.live" [href]="selectedProject.live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm text-white/80">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{{ t('projects.live') }}
+        </a>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,163 +1,52 @@
-import { Component, OnInit } from '@angular/core';
-import { ViewportScroller } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule, ViewportScroller } from '@angular/common';
+import { CaseStudyField, LanguageText, Project, Technology } from './project.model';
+import { CASE_STUDY_LABELS, PROJECT_FILTERS, PROJECTS } from './project.data';
 import { TranslationService } from '../services/translation.service';
 import { Subscription } from 'rxjs';
 import * as Aos from 'aos';
 
-interface Technology {
-  name: string;
-  icon: string;
-}
-
-interface Project {
-  titleKey: string;
-  title: string;
-  descriptionKey: string;
-  image: string;
-  category: string;
-  technologies: Technology[];
-  github?: string;
-  live?: string;
-  security?: string;
-  gallery?: string[];
-  stars?: number;
-  forks?: number;
-  views?: number;
-}
-
 @Component({
   selector: 'app-myprojects',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
   templateUrl: './myprojects.component.html',
   styleUrls: ['./myprojects.component.scss']
 })
-export class MyprojectsComponent implements OnInit {
-  projects: Project[] = [
-    {
-      titleKey: 'projects.project1.title',
-      title: 'E-Commerce',
-      descriptionKey: 'projects.project1.description',
-      image: '/assets/image/11.png',
-      category: 'projects.ecommerce',
-      technologies: [
-        { name: 'Angular', icon: 'fa-brands fa-angular' },
-        { name: 'TypeScript', icon: 'fa-brands fa-js' },
-        { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap' },
-        { name: 'API', icon: 'fa-solid fa-plug' }
-      ],
-      github: 'https://github.com/A7me2d/MyPop-upSale',
-      live: 'https://my-pop-up-sale.vercel.app/',
-      gallery: ['/assets/image/11.png']
-    },
-    {
-      titleKey: 'projects.project2.title',
-      title: 'Currency Converter',
-      descriptionKey: 'projects.project2.description',
-      image: '/assets/image/QNB.png',
-      category: 'projects.tools',
-      technologies: [
-        { name: 'HTML', icon: 'fa-brands fa-html5' },
-        { name: 'CSS', icon: 'fa-brands fa-css3-alt' },
-        { name: 'JavaScript', icon: 'fa-brands fa-js' },
-        { name: 'API', icon: 'fa-solid fa-plug' }
-      ],
-      security: '#',
-      gallery: ['/assets/image/QNB.png']
-    },
-    {
-      titleKey: 'projects.project3.title',
-      title: 'QR Attendance',
-      descriptionKey: 'projects.project3.description',
-      image: '/assets/image/QR.png',
-      category: 'projects.webapps',
-      technologies: [
-        { name: 'Angular', icon: 'fa-brands fa-angular' },
-        { name: 'TypeScript', icon: 'fa-brands fa-js' },
-        { name: 'JWT', icon: 'fa-solid fa-key' },
-        { name: 'Database', icon: 'fa-solid fa-database' }
-      ],
-      security: '#',
-      gallery: ['/assets/image/QR.png']
-    },
-    {
-      titleKey: 'projects.project4.title',
-      title: 'Yummy',
-      descriptionKey: 'projects.project4.description',
-      image: '/assets/image/Yummy.png',
-      category: 'projects.webapps',
-      technologies: [
-        { name: 'HTML', icon: 'fa-brands fa-html5' },
-        { name: 'CSS', icon: 'fa-brands fa-css3-alt' },
-        { name: 'JavaScript', icon: 'fa-brands fa-js' },
-        { name: 'AI', icon: 'fa-solid fa-robot' }
-      ],
-      github: 'https://github.com/A7me2d/Yummy-Best',
-      live: 'https://yummy-best.vercel.app/',
-      gallery: ['/assets/image/Yummy.png']
-    },
-    {
-      titleKey: 'projects.project5.title',
-      title: 'Schedule Manager',
-      descriptionKey: 'projects.project5.description',
-      image: '/assets/image/Table.png',
-      category: 'projects.webapps',
-      technologies: [
-        { name: 'Angular', icon: 'fa-brands fa-angular' },
-        { name: 'TypeScript', icon: 'fa-brands fa-js' },
-        { name: 'API', icon: 'fa-solid fa-plug' },
-        { name: 'Database', icon: 'fa-solid fa-database' }
-      ],
-      github: 'https://github.com/A7me2d/TEAM',
-      security: '#',
-      gallery: ['/assets/image/Table.png']
-    },
-    {
-      titleKey: 'projects.project6.title',
-      title: 'Weather',
-      descriptionKey: 'projects.project6.description',
-      image: '/assets/image/Weather.png',
-      category: 'projects.webapps',
-      technologies: [
-        { name: 'HTML', icon: 'fa-brands fa-html5' },
-        { name: 'CSS', icon: 'fa-brands fa-css3-alt' },
-        { name: 'JavaScript', icon: 'fa-brands fa-js' },
-        { name: 'API', icon: 'fa-solid fa-plug' }
-      ],
-      github: 'https://github.com/A7me2d/Weather-Website',
-      live: 'https://weather-website-roan-theta.vercel.app/',
-      gallery: ['/assets/image/Weather.png']
-    }
-  ];
+export class MyprojectsComponent implements OnInit, OnDestroy {
+  readonly projects: readonly Project[] = PROJECTS;
 
+  readonly filterOptions = PROJECT_FILTERS;
+  readonly caseStudyFields: CaseStudyField[] = ['context', 'role', 'work', 'outcome'];
   filteredProjects: Project[] = [];
-  activeFilter: string = 'all';
-  isModalOpen: boolean = false;
+  activeFilter = 'all';
+  isModalOpen = false;
   selectedProject: Project | null = null;
-
+  searchTerm = '';
+  currentLang = 'en';
   private langSub?: Subscription;
+  private triggerElement?: HTMLElement;
+
+  @ViewChild('modalCloseButton') private modalCloseButton?: ElementRef<HTMLButtonElement>;
 
   constructor(
     private viewportScroller: ViewportScroller,
     private translationService: TranslationService
   ) {
+    this.currentLang = this.translationService.getCurrentLang();
     this.filteredProjects = [...this.projects];
   }
 
   ngOnInit(): void {
-    Aos.init({
-      duration: 800,
-      easing: 'ease-in-out',
-      once: true,
-      offset: 100
-    });
+    Aos.init({ duration: 800, easing: 'ease-in-out', once: true, offset: 100 });
     this.viewportScroller.scrollToPosition([0, 0]);
-
-    this.langSub = this.translationService.lang$.subscribe(() => {
-      const savedFilter = this.getSavedFilter();
-      this.activeFilter = savedFilter;
-      this.applyFilter(savedFilter);
-      setTimeout(() => {
-        Aos.refreshHard();
-      });
+    this.activeFilter = this.getSavedFilter();
+    this.langSub = this.translationService.lang$.subscribe(lang => {
+      this.currentLang = lang;
+      this.searchTerm = this.searchTerm.toLocaleLowerCase(lang);
+      this.applyFilters();
+      setTimeout(() => Aos.refreshHard());
     });
   }
 
@@ -169,60 +58,132 @@ export class MyprojectsComponent implements OnInit {
     return this.translationService.getTranslation(key);
   }
 
+  text(project: Project, field: CaseStudyField): string {
+    if (field === 'title' && project.title) return this.localized(project.title);
+    if (field === 'summary' && project.summary) return this.localized(project.summary);
+    if (field === 'context' && project.context) return this.localized(project.context);
+    if (field === 'role' && project.role) return this.localized(project.role);
+    if (field === 'work' && project.work) return this.localized(project.work);
+    if (field === 'outcome' && project.outcome) return this.localized(project.outcome);
+    if (field === 'title' && project.titleKey) return this.t(project.titleKey);
+    if (field === 'summary' && project.descriptionKey) return this.t(project.descriptionKey);
+    return '';
+  }
+
+  label(key: string): string {
+    return this.localized(CASE_STUDY_LABELS[key]);
+  }
+
+  linkText(project: Project): string {
+    return project.linkLabel ? this.localized(project.linkLabel) : this.t('projects.github');
+  }
+
+  private localized(value: LanguageText): string {
+    return this.currentLang === 'ar' ? value.ar : value.en;
+  }
+
   private getSavedFilter(): string {
-    return localStorage.getItem('projectFilter') ?? 'all';
-  }
-
-  private saveFilterState(filter: string): void {
-    localStorage.setItem('projectFilter', filter);
-  }
-
-  private applyFilter(category: string): void {
-    if (category === 'all') {
-      this.filteredProjects = [...this.projects];
-      return;
-    }
-    this.filteredProjects = this.projects.filter(project => project.category === `projects.${category}`);
+    const saved = localStorage.getItem('projectFilter') ?? 'all';
+    return this.filterOptions.includes(saved) ? saved : 'all';
   }
 
   filterProjects(category: string): void {
     this.activeFilter = category;
-    this.saveFilterState(category);
-    this.applyFilter(category);
-    setTimeout(() => {
-      Aos.refreshHard();
-    });
+    localStorage.setItem('projectFilter', category);
+    this.applyFilters();
+    setTimeout(() => Aos.refreshHard());
   }
 
-  searchProjects(event: KeyboardEvent): void {
-    const searchTerm = (event.target as HTMLInputElement).value.toLowerCase();
-    if (searchTerm === '') {
-      this.filteredProjects = [...this.projects];
-    } else {
-      this.filteredProjects = this.projects.filter(project => {
-        const title = this.t(project.titleKey).toLowerCase();
-        const description = this.t(project.descriptionKey).toLowerCase();
-        const tech = project.technologies.map(t => t.name.toLowerCase()).join(' ');
-        return title.includes(searchTerm) || 
-               description.includes(searchTerm) || 
-               tech.includes(searchTerm);
-      });
-    }
+  trackProject(index: number, project: Project): string {
+    return project.titleKey || project.title?.en || `${project.category}-${index}`;
+  }
 
-    setTimeout(() => {
-      Aos.refreshHard();
+  trackTechnology(index: number, technology: Technology): string {
+    return technology.name || String(index);
+  }
+
+  trackFilter(index: number, value: string): string {
+    return value || String(index);
+  }
+
+  trackGalleryImage(index: number, image: string): string {
+    return image || String(index);
+  }
+
+  searchProjects(event: Event): void {
+    this.searchTerm = (event.target as HTMLInputElement).value.trim().toLocaleLowerCase(this.currentLang);
+    this.applyFilters();
+    setTimeout(() => Aos.refreshHard());
+  }
+
+  applyFilters(): void {
+    const term = this.searchTerm;
+    this.filteredProjects = this.projects.filter(project => {
+      const matchesCategory = this.activeFilter === 'all' ||
+        (this.activeFilter === 'professional' ? project.ownership === 'professional' :
+          this.activeFilter === 'personal' ? project.ownership === 'personal' :
+            project.category === `projects.${this.activeFilter}`);
+      const searchable = [
+        project.title ? this.localized(project.title) : '',
+        project.summary ? this.localized(project.summary) : '',
+        project.context ? this.localized(project.context) : '',
+        project.role ? this.localized(project.role) : '',
+        project.work ? this.localized(project.work) : '',
+        project.outcome ? this.localized(project.outcome) : '',
+        project.titleKey ? this.t(project.titleKey) : '',
+        project.descriptionKey ? this.t(project.descriptionKey) : '',
+        ...project.technologies.map(technology => technology.name)
+      ].join(' ').toLocaleLowerCase(this.currentLang);
+      return matchesCategory && (!term || searchable.includes(term));
     });
   }
 
   openProjectDetails(project: Project): void {
+    this.triggerElement = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
     this.selectedProject = project;
     this.isModalOpen = true;
     document.body.style.overflow = 'hidden';
+    setTimeout(() => this.modalCloseButton?.nativeElement.focus());
   }
 
   closeModal(): void {
+    if (!this.isModalOpen) return;
     this.isModalOpen = false;
     this.selectedProject = null;
     document.body.style.overflow = 'auto';
+    setTimeout(() => this.triggerElement?.focus());
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleModalKeyboard(event: KeyboardEvent): void {
+    if (!this.isModalOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.closeModal();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusable = document.querySelectorAll<HTMLElement>(
+      '.case-modal a[href], .case-modal button:not([disabled]), .case-modal input:not([disabled]), .case-modal [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable.item(0);
+    const last = focusable.item(focusable.length - 1);
+    const activeIsInModal = document.querySelector('.case-modal')?.contains(document.activeElement) ?? false;
+    if (!activeIsInModal) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 }

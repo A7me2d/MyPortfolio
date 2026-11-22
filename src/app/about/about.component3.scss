@@ -33,6 +33,10 @@ $transition-speed: 0.3s;
     }
 
     .info-card {
+        width: 100%;
+        color: inherit;
+        font: inherit;
+        text-align: start;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 15px;
@@ -76,6 +80,11 @@ $transition-speed: 0.3s;
                 opacity: 1;
                 transform: translateX(0);
             }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $primary-color;
+            outline-offset: 3px;
         }
 
         .info-icon {
@@ -190,6 +199,7 @@ $transition-speed: 0.3s;
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 15px;
         padding: 1.5rem;
+        margin: 0;
         transition: all $transition-speed ease;
 
         &:hover {
@@ -219,7 +229,6 @@ $transition-speed: 0.3s;
             .skill-info {
                 flex: 1;
                 display: flex;
-                justify-content: space-between;
                 align-items: center;
 
                 .skill-name {
@@ -228,38 +237,25 @@ $transition-speed: 0.3s;
                     color: #fff;
                 }
 
-                .skill-percentage {
-                    font-size: 0.9rem;
-                    font-weight: 700;
-                    color: $primary-color;
-                }
-            }
-        }
-
-        .skill-progress {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-
-            .progress-bar {
-                height: 100%;
-                background: linear-gradient(90deg, $primary-color, $secondary-color);
-                border-radius: 4px;
-                transition: width 1s ease;
-                position: relative;
-
-                &::after {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-                    animation: shimmer 2s infinite;
-                }
             }
         }
     }
+}
+.skill-percentage {
+    font-size: 0.85rem;
+    color: $primary-color;
+}
+
+.skill-progress {
+    height: 8px;
+    margin-top: 0.75rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.skill-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
 }

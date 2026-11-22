@@ -1,29 +1,74 @@
-import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideZoneChangeDetection } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
 import { AppComponent } from './app.component';
+import { TranslationService } from './services/translation.service';
 
 describe('AppComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [RouterTestingModule],
-    declarations: [AppComponent]
-  }));
+  let fixture: ComponentFixture<AppComponent> | undefined;
+  let http: HttpTestingController;
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  beforeEach(() => {
+    localStorage.removeItem('preferredLang');
+    localStorage.removeItem('preferredTheme');
+
+    TestBed.configureTestingModule({
+      imports: [AppComponent],
+      providers: [
+        provideZoneChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([], withDisabledInitialNavigation())
+      ]
+    });
+
+    http = TestBed.inject(HttpTestingController);
   });
 
-  it(`should have as title 'myWeb'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('myWeb');
+  afterEach(() => {
+    fixture?.destroy();
+    fixture = undefined;
+    http.verify();
+    localStorage.removeItem('preferredLang');
+    localStorage.removeItem('preferredTheme');
+    document.documentElement.setAttribute('lang', 'en');
+    document.documentElement.setAttribute('dir', 'ltr');
   });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('myWeb app is running!');
+  it('renders the shell and refreshes its navigation after the Arabic response', async () => {
+    fixture = TestBed.createComponent(AppComponent);
+    fixture.autoDetectChanges();
+
+    const englishRequest = http.expectOne('assets/i18n/en.json');
+    fixture.ngZone!.run(() => setTimeout(() => englishRequest.flush({
+      navbar: { home: 'Home' },
+      footer: { developedBy: 'Built by', developerName: 'Ahmed Hany', copyright: 'Copyright' }
+    }), 0));
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-navbar')).not.toBeNull();
+    expect(root.querySelector('router-outlet')).not.toBeNull();
+    expect(root.querySelector('app-footer')).not.toBeNull();
+
+    const arabicToggle = Array.from(root.querySelectorAll<HTMLButtonElement>('.lang-btn'))
+      .find(button => button.textContent?.includes('العربية'));
+    expect(arabicToggle).toBeDefined();
+    arabicToggle!.click();
+
+    const arabicRequest = http.expectOne('assets/i18n/ar.json');
+    fixture.ngZone!.run(() => setTimeout(() => arabicRequest.flush({
+      navbar: { home: 'الرئيسية' },
+      footer: { developedBy: 'تم التطوير بواسطة', developerName: 'أحمد هاني', copyright: 'حقوق النشر' }
+    }), 0));
+    await fixture.whenStable();
+
+    expect(root.querySelector('.nav-link span')?.textContent?.trim()).toBe('الرئيسية');
+    expect(arabicToggle!.getAttribute('aria-pressed')).toBe('true');
+    expect(TestBed.inject(TranslationService).getTranslation('navbar.home')).toBe('الرئيسية');
+    expect(document.documentElement.lang).toBe('ar');
+    expect(document.documentElement.dir).toBe('rtl');
   });
 });

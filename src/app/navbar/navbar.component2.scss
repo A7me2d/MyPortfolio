@@ -104,6 +104,12 @@ $transition-speed: 0.3s;
             background: linear-gradient(135deg, $primary-color, $secondary-color);
         }
     }
+
+    &:focus-visible {
+        outline: 2px solid $primary-color;
+        outline-offset: 4px;
+        border-radius: 6px;
+    }
 }
 
 // Search Container
@@ -165,4 +171,56 @@ $transition-speed: 0.3s;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+
+.nav-link:focus-visible,
+.github-link:focus-visible,
+.navbar-brand:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 3px;
+}
+
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.lang-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: all $transition-speed ease;
+
+    &.active {
+        border-color: transparent;
+        background: linear-gradient(135deg, $primary-color, $secondary-color);
+        color: #fff;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primary-color;
+        outline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar-brand .brand-text,
+    .navbar-toggle-btn,
+    .navbar-collapse,
+    .nav-item,
+    .nav-link,
+    .nav-link::before,
+    .github-link,
+    .github-link .tooltip {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

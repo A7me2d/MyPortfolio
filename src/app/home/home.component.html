@@ -18,22 +18,23 @@
     </div>
 
     <div class="back overflow-hidden">
-        <div class="imgnewstyley ">
-            <video autoplay loop [playsInline]="true" loading="lazy" playsinline muted [muted]="'muted'"
-                src="assets/image/video2.mp4" class="w-100 d-none" id="two"></video>
+        <div class="imgnewstyley">
+            <video *ngIf="isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
+                preload="metadata" src="assets/image/video2.mp4" class="w-100" id="two" aria-hidden="true"
+                tabindex="-1"></video>
         </div>
 
         <div class="container" id="textnew">
             <div class="cont d-flex align-items-center">    
                 <div class="row">
                     <div class="col-lg-12 col-md-6">
-                        <video autoplay loop [playsInline]="true" loading="lazy" playsinline muted [muted]="'muted'"
-                            src="assets/image/video.mp4" class="w-100" id="one"></video>
+                        <video *ngIf="!isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
+                            preload="metadata" src="assets/image/video.mp4" class="w-100" id="one"
+                            aria-hidden="true" tabindex="-1"></video>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-6">
                     <div data-aos="fade-right" data-aos-duration="3000" class="detels text-white">
-                        <p id="ooo" class="fa-3x">
                         <p id="ooo" class="fa-3x">
                             {{ t('home.welcome') }}
                             <span class="wave">👋</span>
@@ -44,21 +45,22 @@
 
 
                         <div class="typing-container">
-                            <h2 class="typing-effect">
-                                <span>{{ currentText }}</span><span class="cursor">|</span>
+                            <h2 class="typing-effect" [attr.lang]="currentLang"
+                                [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'" aria-live="off">
+                                <span>{{ currentText }}</span><span class="cursor" aria-hidden="true">|</span>
                             </h2>
                         </div>
                         <p id="oo" class="fa-3x">{{ t('home.tagline') }} <span class="letter-1">❤️</span></p>
                         <nav>
                             <ul>
-                                <li><a href="https://www.facebook.com/profile.php?id=100006490234174&mibextid=LQQJ4d"><i
+                                <li><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=100006490234174&mibextid=LQQJ4d"><i
                                             class="fa-brands fa-facebook"></i></a></li>
-                                <li><a href="Https://wa.me/+201285033997"><i class="fa-brands fa-whatsapp"></i></a>
+                                <li><a aria-label="WhatsApp" href="https://wa.me/+201285033997"><i class="fa-brands fa-whatsapp"></i></a>
                                 </li>
                                 <li><a
-                                        href="https://www.instagram.com/ahmedhany.9?igsh=MWRyaGVhNHgzeG5sdQ%3D%3D&utm_source=qr"><i
+                                        aria-label="Instagram" href="https://www.instagram.com/ahmedhany.9?igsh=MWRyaGVhNHgzeG5sdQ%3D%3D&utm_source=qr"><i
                                             class="fa-brands fa-instagram"></i></a></li>
-                                <li><a href="https://www.linkedin.com/in/ahmed-hany-03b643291/"><i
+                                <li><a aria-label="LinkedIn" href="https://www.linkedin.com/in/ahmed-hany-03b643291/"><i
                                             class="fa-brands fa-linkedin"></i></a></li>
                             </ul>
                         </nav>
@@ -94,17 +96,17 @@
                 </div>
                 <div class="col-lg-4 col-sm-7">
                     <div class="menu__container overflow-hidden">
-                        <div class="menu"><img class="w-100" src="../../assets/image/2.jpg" alt="">
+                        <div class="menu"><img class="w-100" src="../../assets/image/2.jpg" alt="Ahmed Hany">
                             <span class="backicon"></span>
                             <ul class="list">
-                                <li><a href="https://www.facebook.com/profile.php?id=100006490234174&mibextid=LQQJ4d"><i
+                                <li><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=100006490234174&mibextid=LQQJ4d"><i
                                             class="fa-brands fa-facebook"></i></a></li>
-                                <li><a href="Https://wa.me/+201285033997"><i class="fa-brands fa-whatsapp"></i></a>
+                                <li><a aria-label="WhatsApp" href="https://wa.me/+201285033997"><i class="fa-brands fa-whatsapp"></i></a>
                                 </li>
                                 <li><a
-                                        href="https://www.instagram.com/ahmedhany.9?igsh=MWRyaGVhNHgzeG5sdQ%3D%3D&utm_source=qr"><i
+                                        aria-label="Instagram" href="https://www.instagram.com/ahmedhany.9?igsh=MWRyaGVhNHgzeG5sdQ%3D%3D&utm_source=qr"><i
                                             class="fa-brands fa-instagram"></i></a></li>
-                                <li><a href="https://www.linkedin.com/in/ahmed-hany-03b643291/"><i
+                                <li><a aria-label="LinkedIn" href="https://www.linkedin.com/in/ahmed-hany-03b643291/"><i
                                             class="fa-brands fa-linkedin"></i></a></li>
                             </ul>
                         </div>
@@ -131,10 +133,6 @@
             </div>
 
         </div>
-    </div>
-
-    <div *ngIf="isLoading" [class.hidden]="isHidden" class="loading-container">
-        <iframe src="https://lottie.host/embed/38e9bace-35e4-41af-97d1-3f3862270424/stJq4KNcMh.lottie"></iframe>
     </div>
 
 </div>

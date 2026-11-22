@@ -1,6 +1,8 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs';
+import { RouterModule } from '@angular/router';
+import { filter, Subscription } from 'rxjs';
 import { TranslationService } from '../services/translation.service';
 
 interface NavItem {
@@ -11,6 +13,9 @@ interface NavItem {
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, RouterModule],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss' ,'./navbar.component2.scss']
 })
@@ -21,6 +26,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   isSearchActive = false;
   isDarkMode = true;
   currentLang = 'en';
+  private langSubscription?: Subscription;
 
   navItems: NavItem[] = [
     { link: '/home', label: 'navbar.home', icon: 'fa-solid fa-house' },
@@ -44,11 +50,15 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.checkScreenSize();
+    this.langSubscription = this.translationService.lang$.subscribe(lang => {
+      this.currentLang = lang;
+    });
     this.loadSavedPreferences();
     window.addEventListener('scroll', this.onScroll.bind(this));
   }
 
   ngOnDestroy() {
+    this.langSubscription?.unsubscribe();
     window.removeEventListener('scroll', this.onScroll.bind(this));
   }
 
@@ -90,6 +100,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.isCollapsed = true;
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (!this.isCollapsed && this.isMobile) {
+      this.closeMobileMenu();
+    }
+  }
+
   toggleSearch() {
     this.isSearchActive = !this.isSearchActive;
     if (this.isSearchActive) {
@@ -123,11 +140,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   switchLanguage(lang: string) {
-    this.currentLang = lang;
-    document.documentElement.setAttribute('lang', lang);
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    localStorage.setItem('preferredLang', lang);
-    this.translationService.loadLanguage(lang);
+    const selectedLang = lang === 'ar' ? 'ar' : 'en';
+    localStorage.setItem('preferredLang', selectedLang);
+    this.translationService.loadLanguage(selectedLang);
   }
 
   t(key: string): string {

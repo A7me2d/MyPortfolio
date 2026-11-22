@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { TranslationService } from '../services/translation.service';
 
 @Component({
   selector: 'app-services',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss']
 })
