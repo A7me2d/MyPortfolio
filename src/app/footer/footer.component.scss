@@ -1,8 +1,7 @@
 footer {
     background-color: #0a0a0a;
-    background: blur(50px);
     color: aliceblue;
-    padding: 20px 0;
+    padding: 14px 0;
     text-align: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* إضافة تأثير ظل خفيف للفوتر */
     position: relative; /* لجعل الفوتر يبقى ثابتًا في أسفل الصفحة */
@@ -26,10 +25,9 @@ footer .row {
 // }
 
 footer p {
-    font-size: 16px !important;
-    font-weight: 700;
     margin: 0;
-    font-size: 14px; /* تقليل حجم الخط قليلاً ليبدو أكثر توازناً */
+    font-size: 14px !important;
+    font-weight: 700;
     font-family: 'Arial', sans-serif; /* تغيير الخط إلى خط أكثر حداثة */
 }
 
@@ -38,7 +36,7 @@ footer b {
 }
 
 footer .container .row p {
-    margin: 5px 0;
+    margin: 4px 0;
 }
 
 footer a {
@@ -51,7 +49,6 @@ footer a:hover {
     color: rgb(96, 165, 250); /* تغيير اللون عند التمرير على الرابط */
 }
 
-li{
-
-font-size: 20px !important;
+footer li {
+    font-size: 18px !important;
 }

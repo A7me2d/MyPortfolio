@@ -3,21 +3,23 @@
 $primary-color: rgb(96, 165, 250);
 $secondary-color: rgb(192, 132, 252);
 $dark-bg: #0a0a0a;
-$glass-bg: rgba(10, 10, 10, 0.85);
+$glass-bg: rgba(15, 18, 30, 0.94);
 $transition-speed: 0.3s;
 // Container Override
 .navbar {
-    background: transparent;
-    backdrop-filter: blur(0px);
-    transition: all $transition-speed ease;
+    background: linear-gradient(to bottom, rgba(12, 16, 28, 0.86), rgba(12, 16, 28, 0.28));
+    border-bottom: 1px solid transparent;
+    transition: background-color $transition-speed ease, border-color $transition-speed ease;
     padding: 1rem 0;
 
     &.scrolled {
         background: $glass-bg;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-        padding: 0.5rem 0;
+        border-color: #9bbcff28;
     }
+}
+
+.navbar > .container {
+    padding-inline: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
@@ -184,13 +186,17 @@ $transition-speed: 0.3s;
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
+    padding: 0.2rem;
+    border: 1px solid #b4c9f23b;
+    border-radius: 2rem;
+    background: #12182799;
 }
 
 .lang-btn {
     min-width: 44px;
     min-height: 44px;
     padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid transparent;
     border-radius: 22px;
     background: transparent;
     color: rgba(255, 255, 255, 0.9);
@@ -199,14 +205,20 @@ $transition-speed: 0.3s;
 
     &.active {
         border-color: transparent;
-        background: linear-gradient(135deg, $primary-color, $secondary-color);
-        color: #fff;
+        background: #bfd5ff;
+        color: #182444;
     }
 
     &:focus-visible {
         outline: 2px solid $primary-color;
         outline-offset: 3px;
     }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .nav-link { padding-inline: clamp(0.5rem, 1vw, 0.85rem); }
+    .nav-actions { gap: 0.4rem; }
+    .navbar-brand .brand-text { font-size: 1.45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

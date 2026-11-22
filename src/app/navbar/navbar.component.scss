@@ -17,14 +17,7 @@ a {
 
 
 .nav-item {
-    animation: fadeInUp 0.5s ease forwards;
-    opacity: 0;
-
-    @for $i from 1 through 4 {
-        &:nth-child(#{$i}) {
-            animation-delay: #{$i * 0.1}s;
-        }
-    }
+    opacity: 1;
 }
 
 .nav-link {
@@ -62,10 +55,8 @@ a {
     }
 
     &.active {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(192, 132, 252, 0.2));
-        color: #fff;
-        box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
-        animation: pulse 2s infinite;
+        background: rgba(96, 165, 250, 0.12);
+        color: #eef4ff;
 
         .nav-icon {
             opacity: 1;
@@ -237,9 +228,10 @@ a {
         position: fixed;
         top: 0;
         right: -100%;
-        width: 280px;
-        height: 100vh;
-        background: linear-gradient(180deg, $dark-bg, #0a0a0a);
+        width: min(280px, 86vw);
+        height: 100dvh;
+        overflow-y: auto;
+        background: #141827;
         padding: 80px 20px 20px;
         transition: right $transition-speed ease;
         z-index: 1050;

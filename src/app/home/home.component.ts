@@ -3,6 +3,7 @@ import * as Aos from 'aos';
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { TranslationService } from '../services/translation.service';
 import { Subscription } from 'rxjs';
+import type { OpenzeroFounderScene } from './openzero-founder.scene';
 
 
 
@@ -15,6 +16,12 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./home.component.scss', './homestyle2.scss', './homestyle3.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+  @ViewChild('openzeroStory') private openzeroStory?: ElementRef<HTMLElement>;
+  @ViewChild('founderCanvas') private founderCanvas?: ElementRef<HTMLCanvasElement>;
+  private founderScene?: OpenzeroFounderScene;
+  private founderLoadAttempted = false;
+  private founderProgress = 0;
+  private founderChapter = 0;
   @ViewChild('backgroundVideo')
   set backgroundVideo(ref: ElementRef<HTMLVideoElement> | undefined) {
     if (!ref) return;
@@ -55,16 +62,60 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.scrollFrame = window.requestAnimationFrame(() => {
       this.scrollFrame = null;
+      if (!this.destroyed) this.updateOpenzeroScene();
       if (!this.destroyed && this.parallaxElement) {
         this.parallaxElement.style.transform = `translateY(${window.scrollY * 0.5}px)`;
       }
     });
   };
+
+  private updateOpenzeroScene(): void {
+    const section = this.openzeroStory?.nativeElement;
+    if (!section) return;
+
+    const bounds = section.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+
+    const distance = Math.max(1, bounds.height - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -bounds.top / distance));
+    const stepCount = section.querySelectorAll('.openzero-step').length;
+    const step = String(Math.max(0, Math.min(stepCount - 1, Math.floor(progress * stepCount))));
+    if (section.dataset['step'] !== step) section.dataset['step'] = step;
+    section.style.setProperty('--story-progress', String(progress));
+    this.founderProgress = progress;
+    this.founderChapter = Number(step);
+    this.renderFounder();
+  }
+
+  private renderFounder(): void {
+    const canvas = this.founderCanvas?.nativeElement;
+    if (!canvas || !canvas.clientWidth) return;
+    if (this.founderScene) {
+      if (this.founderScene.render(this.founderProgress, this.founderChapter)) {
+        canvas.parentElement?.classList.add('has-founder-model');
+      }
+      return;
+    }
+    if (this.founderLoadAttempted) return;
+
+    this.founderLoadAttempted = true;
+    void import('./openzero-founder.scene').then(({ OpenzeroFounderScene }) => {
+      if (this.destroyed) return;
+      this.founderScene = new OpenzeroFounderScene(canvas);
+      if (this.founderScene.render(this.founderProgress, this.founderChapter)) {
+        canvas.parentElement?.classList.add('has-founder-model');
+      }
+    }).catch(() => {
+      this.founderScene?.dispose();
+      this.founderScene = undefined;
+    });
+  }
   private readonly onWindowResize = (): void => {
     if (this.resizeFrame !== null) return;
 
     this.resizeFrame = window.requestAnimationFrame(() => {
       this.resizeFrame = null;
+      this.onWindowScroll();
       const isCompactViewport = window.innerWidth <= 1120;
       if (isCompactViewport !== this.isCompactViewport && !this.destroyed) {
         this.ngZone.run(() => {
@@ -120,6 +171,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.founderScene?.dispose();
     this.clearAllTimers();
     this.languageSubscription?.unsubscribe();
     if (typeof window !== 'undefined') {
@@ -180,6 +232,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    if (!this.reduceMotion) this.ngZone.runOutsideAngular(this.onWindowScroll);
     const card = document.querySelector('.card') as HTMLElement | null;
     if (!card) return;
 

@@ -17,7 +17,7 @@
         <span class="meteor" style="top: -5px; left: 1270px; animation-delay: 1.01339s; animation-duration: 6s;"></span>
     </div>
 
-    <div class="back overflow-hidden">
+    <div class="back home-background">
         <div class="imgnewstyley">
             <video *ngIf="isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
                 preload="metadata" src="assets/image/video2.mp4" class="w-100" id="two" aria-hidden="true"
@@ -74,10 +74,91 @@
         </div>
 
 
+        <section #openzeroStory class="openzero-story" data-step="0" aria-labelledby="openzero-title">
+            <div class="container openzero-scene">
+                <div class="openzero-intro">
+                    <figure class="openzero-founder">
+                        <div class="openzero-founder-art">
+                            <img src="assets/openzero/founder.png" width="256" height="256" loading="lazy" decoding="async"
+                                [alt]="currentLang === 'ar' ? 'شخصية Openzero الأصلية' : 'The original Openzero bot mascot'">
+                            <canvas #founderCanvas class="openzero-founder-canvas" aria-hidden="true"></canvas>
+                        </div>
+                        <figcaption>{{ currentLang === 'ar' ? 'المؤسس' : 'The Founder' }}</figcaption>
+                    </figure>
+                    <p class="openzero-label">{{ currentLang === 'ar' ? 'مشروع شخصي' : 'Personal project' }}</p>
+                    <h2 id="openzero-title">Openzero</h2>
+                    <p>{{ currentLang === 'ar' ? 'مساحة عمل تجمع تخطيط مهام التطوير وتنفيذها ومراجعتها.' : 'One workspace for planning, building, and reviewing development tasks.' }}</p>
+                </div>
+                <div class="openzero-visual">
+                    <div class="openzero-depth" aria-hidden="true"></div>
+                    <figure class="openzero-shot openzero-shot-welcome">
+                        <img src="assets/openzero/welcome.png" width="1459" height="895" loading="lazy" decoding="async"
+                            [alt]="currentLang === 'ar' ? 'شاشة ترحيب Openzero بشعار المنتج' : 'Openzero welcome screen with the product logo'">
+                    </figure>
+                    <figure class="openzero-shot openzero-shot-brain">
+                        <img src="assets/openzero/core-brain.png" width="1425" height="662" loading="lazy" decoding="async"
+                            [alt]="currentLang === 'ar' ? 'لقطة مقرّبة للعقل المركزي في Openzero' : 'Close-up of Core Brain in Openzero'">
+                    </figure>
+                    <figure class="openzero-shot openzero-shot-office">
+                        <img src="assets/openzero/office-desks.png" width="1481" height="846" loading="lazy" decoding="async"
+                            [alt]="currentLang === 'ar' ? 'مكاتب Super Agent متصلة بالـ Core Brain في Openzero' : 'Openzero Super Agent desks connected to Core Brain'">
+                    </figure>
+                    <figure class="openzero-shot openzero-shot-editor">
+                        <img src="assets/openzero/editor.png" width="1912" height="1078" loading="lazy" decoding="async"
+                            [alt]="currentLang === 'ar' ? 'محرر Openzero بجوار محادثة المساعد' : 'Openzero code editor beside its agent conversation panel'">
+                    </figure>
+                    <figure class="openzero-shot openzero-shot-mochi">
+                        <div class="openzero-phone">
+                            <img src="assets/openzero/mochi.png" width="512" height="512" loading="lazy" decoding="async" alt="Mochi">
+                            <a href="https://mochi-gamma-puce.vercel.app/" target="_blank" rel="noopener noreferrer">Mochi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </figure>
+                </div>
+                <ol class="openzero-flow" [attr.aria-label]="currentLang === 'ar' ? 'سير العمل في Openzero' : 'Openzero workflow'">
+                    <li class="openzero-step openzero-mission">
+                        <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                        <h3>{{ currentLang === 'ar' ? 'ابدأ بهدف' : 'Start with a mission' }}</h3>
+                        <p>{{ currentLang === 'ar' ? 'حدّد المطلوب إنجازه والنتيجة اللي عايز توصل لها.' : 'Describe the work and the outcome you want to reach.' }}</p>
+                    </li>
+                    <li class="openzero-step openzero-plan">
+                        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                        <h3>{{ currentLang === 'ar' ? 'خطّط' : 'Plan' }}</h3>
+                        <p>{{ currentLang === 'ar' ? 'قسّم الهدف لمهام بمسؤوليات واضحة قبل ما التنفيذ يبدأ.' : 'Split the mission into tasks with clear responsibilities before implementation starts.' }}</p>
+                    </li>
+                    <li class="openzero-step openzero-build">
+                        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                        <h3>{{ currentLang === 'ar' ? 'نفّذ' : 'Build' }}</h3>
+                        <p>{{ currentLang === 'ar' ? 'وزّع المهام على مكاتب العمل، واجمع التنفيذ والتقارير في نفس المساحة.' : 'Assign tasks to worker desks and bring implementation and reports back into one workspace.' }}</p>
+                    </li>
+                    <li class="openzero-step openzero-review">
+                        <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+                        <h3>{{ currentLang === 'ar' ? 'راجع' : 'Review' }}</h3>
+                        <p>{{ currentLang === 'ar' ? 'قارن المخرجات بالمطلوب، وراجع النواقص قبل اعتماد الشغل.' : 'Compare the result with the original task and review what still needs attention.' }}</p>
+                    </li>
+                    <li class="openzero-step openzero-context">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <h3>{{ currentLang === 'ar' ? 'كمّل من آخر قرار' : 'Carry context forward' }}</h3>
+                        <p>{{ currentLang === 'ar' ? 'خلّي سياق المشروع والقرارات السابقة جزء من طريقة الشغل على المهمة اللي بعدها.' : 'Keep project context and previous decisions in view when planning the next task.' }}</p>
+                    </li>
+                    <li class="openzero-step openzero-mochi">
+                        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                        <h3>Mochi</h3>
+                        <p>{{ currentLang === 'ar' ? 'اربط موبايلك بـ Openzero برمز QR، وأكّد الربط من اللابتوب.' : 'Pair your phone with Openzero using a QR code and confirm the connection on your laptop.' }}</p>
+                    </li>
+                </ol>
+                <div class="openzero-progress" aria-hidden="true"><span></span></div>
+                <a class="openzero-link" href="https://github.com/A7me2d/Openzero-Releases"
+                    target="_blank" rel="noopener noreferrer">
+                    {{ currentLang === 'ar' ? 'شوف الإصدارات' : 'Explore releases' }}
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+
         <div class="container" id="sectionthree">
             <div class="row text-capitalize">
                 <div class="col-lg-8 text-light text-about">
-                    <h1 class="text-head m-4 text-center">{{ t('home.storyTitle') }}</h1>
+                    <h2 class="text-head m-4 text-center">{{ t('home.storyTitle') }}</h2>
                     <p class="text-about">
                         {{ t('home.storyParagraph1') }}
                     </p>

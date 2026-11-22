@@ -22,6 +22,7 @@
     "aos": "^2.3.4",
     "bootstrap": "^5.3.3",
     "rxjs": "^7.8.2",
+    "three": "0.187.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.16.3"
   },
@@ -31,6 +32,7 @@
     "@angular/compiler-cli": "^22.2.6",
     "@types/aos": "^3.0.7",
     "@types/jasmine": "~4.3.0",
+    "@types/three": "0.187.0",
     "autoprefixer": "^10.4.24",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.0",
