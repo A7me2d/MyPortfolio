@@ -1,17 +1,8 @@
-<!-- The video's subject is on the right, so it is mirrored in Arabic to stay opposite the text. -->
-<div class="absolute inset-0 -z-10 overflow-hidden rtl:-scale-x-100" aria-hidden="true">
-  <video *ngIf="isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
-    class="h-[58svh] w-full object-cover md:h-[70svh]" preload="metadata" src="assets/image/video2.mp4" tabindex="-1"></video>
-  <video *ngIf="!isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
-    class="h-full w-full object-cover" preload="metadata" src="assets/image/video.mp4" tabindex="-1"></video>
-  <!-- Small screens fade the video out above the text; wide screens darken the side the text is on. -->
-  <div
-    class="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_24svh,rgb(0_0_0/0.8)_44svh,#000_57svh)] md:bg-[linear-gradient(to_bottom,transparent_36svh,rgb(0_0_0/0.8)_58svh,#000_69svh)] lg:bg-[linear-gradient(to_right,rgb(0_0_0/0.8),rgb(0_0_0/0.4)_55%,transparent_80%)]">
-  </div>
-  <!-- On short phones the text reaches up over the video. -->
-  <div class="absolute inset-0 hidden bg-page/55 max-lg:[@media(max-height:700px)]:block"></div>
-  <div class="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-page to-transparent lg:block"></div>
-</div>
+<!-- Light behind the blob (its own colour, then the theme's), then the blob itself. -->
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_30svh,rgb(var(--grain)/0.16),transparent_14rem),radial-gradient(circle_at_50%_30svh,rgb(var(--glow)/0.32),transparent_24rem)] lg:bg-[radial-gradient(circle_at_75%_51%,rgb(var(--grain)/0.16),transparent_24rem),radial-gradient(circle_at_75%_51%,rgb(var(--glow)/0.32),transparent_38rem)] lg:rtl:bg-[radial-gradient(circle_at_25%_51%,rgb(var(--grain)/0.16),transparent_24rem),radial-gradient(circle_at_25%_51%,rgb(var(--glow)/0.32),transparent_38rem)]" aria-hidden="true"></div>
+<app-grain-blob />
+<!-- On short phones the text reaches up over the blob. -->
+<div class="absolute inset-0 -z-10 hidden bg-page/60 max-lg:[@media(max-height:700px)]:block" aria-hidden="true"></div>
 
 <div class="container flex min-h-svh flex-col justify-end pb-14 pt-28 text-ink lg:justify-center">
   <div data-aos="fade-up" data-aos-duration="1000" class="w-full">

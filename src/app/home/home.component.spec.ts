@@ -31,13 +31,12 @@ describe('HomeComponent', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('renders every section straight away, with one main heading and no video for reduced motion', () => {
+  it('renders every section straight away, with one main heading', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('app-home-hero')).not.toBeNull();
     expect(page.querySelector('app-openzero-story')).not.toBeNull();
     expect(page.querySelector('#sectionthree')).not.toBeNull();
     expect(page.querySelectorAll('h1').length).toBe(1);
-    expect(page.querySelectorAll('video').length).toBe(0);
     expect(TestBed.inject(ViewportScroller).scrollToPosition).toHaveBeenCalledWith([0, 0]);
   });
 

@@ -4,7 +4,7 @@
 
 // Themes. Values are "red green blue" so that Tailwind can add transparency; tailwind.config.js
 // turns each one into classes such as bg-page and text-accent. To add a theme, add a block here,
-// its id in shared/theme/theme.service.ts, and its name under "themes" in both dictionaries.
+// (--grain colours are for the lump of grains on Home), its id in shared/theme/theme.service.ts, and its name under "themes" in both dictionaries.
 :root,
 [data-theme='midnight'],
 [data-theme='light'] .dark-area {
@@ -26,6 +26,9 @@
   --on-accent: 2 6 23;
   --glow: 59 80 160;
   --glow-2: 110 70 170;
+  --grain: 255 160 12;
+  --grain-hot: 255 220 88;
+  --grain-dark: 20 22 31;
 }
 
 [data-theme='emerald'] {
@@ -39,6 +42,9 @@
   --accent-3: 190 242 100;
   --glow: 16 110 85;
   --glow-2: 14 95 120;
+  --grain: 24 196 138;
+  --grain-hot: 172 255 214;
+  --grain-dark: 12 24 24;
 }
 
 [data-theme='sunset'] {
@@ -52,6 +58,9 @@
   --accent-3: 250 204 21;
   --glow: 150 72 34;
   --glow-2: 140 45 85;
+  --grain: 255 110 52;
+  --grain-hot: 255 206 128;
+  --grain-dark: 32 16 20;
 }
 
 [data-theme='rose'] {
@@ -65,6 +74,9 @@
   --accent-3: 240 171 252;
   --glow: 145 40 75;
   --glow-2: 95 50 150;
+  --grain: 248 72 122;
+  --grain-hot: 255 190 214;
+  --grain-dark: 30 15 28;
 }
 
 [data-theme='light'] {
@@ -86,8 +98,11 @@
   --on-accent: 255 255 255;
   --glow: 147 180 255;
   --glow-2: 205 175 255;
+  --grain: 222 140 14;
+  --grain-hot: 255 205 92;
+  --grain-dark: 32 38 56;
 
-  // The Home video and the Openzero story were made for a dark background, so they keep one.
+  // The Openzero story was made for a dark background, so it keeps one.
   .dark-area {
     background-color: rgb(var(--page));
   }

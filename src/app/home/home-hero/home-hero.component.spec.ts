@@ -1,5 +1,4 @@
 import { fakeAsync, tick } from '@angular/core/testing';
-import { NgZone } from '@angular/core';
 import { Subject } from 'rxjs';
 import { TranslationService } from '../../services/translation.service';
 import { HomeHeroComponent } from './home-hero.component';
@@ -14,11 +13,7 @@ describe('HomeHeroComponent typing lifecycle', () => {
       lang$: languageChanges.asObservable(),
       getTranslation: (key: string) => key
     } as TranslationService;
-    const zone = {
-      run: <T>(work: () => T): T => work(),
-      runOutsideAngular: <T>(work: () => T): T => work()
-    } as NgZone;
-    component = new HomeHeroComponent(translations, zone);
+    component = new HomeHeroComponent(translations);
   });
 
   afterEach(() => component.ngOnDestroy());
