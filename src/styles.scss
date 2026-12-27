@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 // Themes. Values are "red green blue" so that Tailwind can add transparency; tailwind.config.js
-// turns each one into classes such as bg-page and text-accent. To add a theme, add a block here,
-// (--grain colours are for the lump of grains on Home), its id in shared/theme/theme.service.ts, and its name under "themes" in both dictionaries.
+// turns each one into classes such as bg-page and text-accent. The --grain colours are for the
+// lump of grains on Home. To add a theme, add a block here, its id in shared/theme/theme.service.ts
+// and its name under "themes" in both dictionaries.
 :root,
-[data-theme='midnight'],
-[data-theme='light'] .dark-area {
+[data-theme] {
   --page: 0 0 0;
   --page-alt: 10 10 10;
   --surface: 16 19 31;
@@ -77,35 +77,6 @@
   --grain: 248 72 122;
   --grain-hot: 255 190 214;
   --grain-dark: 30 15 28;
-}
-
-[data-theme='light'] {
-  --page: 247 249 252;
-  --page-alt: 235 240 248;
-  --surface: 255 255 255;
-  --surface-2: 219 230 252;
-  --card: #fff;
-  --bar: 255 255 255;
-  --ink: 15 23 42;
-  --copy-strong: 30 41 59;
-  --copy: 51 65 85;
-  --faint: 84 98 120;
-  --accent: 37 99 235;
-  --accent-soft: 29 78 216;
-  --accent-pale: 30 64 175;
-  --accent-2: 147 51 234;
-  --accent-3: 219 39 119;
-  --on-accent: 255 255 255;
-  --glow: 147 180 255;
-  --glow-2: 205 175 255;
-  --grain: 222 140 14;
-  --grain-hot: 255 205 92;
-  --grain-dark: 32 38 56;
-
-  // The Openzero story was made for a dark background, so it keeps one.
-  .dark-area {
-    background-color: rgb(var(--page));
-  }
 }
 
 html,

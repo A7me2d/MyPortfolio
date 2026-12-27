@@ -7,8 +7,6 @@
   // position: relative;
 }
 
-:host-context([data-theme='light']) .back { background-image: none; }
-
 .menu {
   position: relative;
   isolation: isolate;

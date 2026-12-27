@@ -1,3 +1,4 @@
+import { ShapeGrains } from './grain-shapes';
 import { CRUMB_CLUSTERS, emptyShader, grainFragmentShader, grainVertexShader, moveShader } from './grain-shaders';
 
 export type Rgb = [number, number, number];
@@ -42,19 +43,23 @@ interface GrainState {
 /**
  * A lump of loose grains, moved and drawn by the graphics card. Each grain has a place on a slowly
  * changing surface. The cursor can knock it off, carry it or blast it away; a loose grain drifts,
- * then finds its way back to its place.
+ * then finds its way back to its place. The whole lump can also turn into a shape.
  *
  * Grains are in random order, so using only the first ones gives the same shape with less work.
  */
 export class GrainBlob {
   /** How many grains are used. */
   active: number;
+  /** 0 for the lump, 1 for the shape given to `setShape`. */
+  shaped = 0;
 
   private readonly gl: WebGL2RenderingContext;
   private readonly mover: Program;
   private readonly painter: Program;
   private readonly seeds: WebGLBuffer;
   private readonly traits: WebGLBuffer;
+  private readonly shapePlaces: WebGLBuffer;
+  private readonly shapeNormals: WebGLBuffer;
   private readonly states: GrainState[];
   private readonly crumbs: { x: number; y: number; z: number; size: number; speed: number; phase: number }[] = [];
   private current = 0;
@@ -83,6 +88,8 @@ export class GrainBlob {
     const { seeds, traits } = this.createGrains();
     this.seeds = this.buffer(seeds, gl.STATIC_DRAW);
     this.traits = this.buffer(traits, gl.STATIC_DRAW);
+    this.shapePlaces = this.buffer(count * 16, gl.DYNAMIC_DRAW);
+    this.shapeNormals = this.buffer(count * 12, gl.DYNAMIC_DRAW);
     this.states = [this.createState(), this.createState()];
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0, 0, 0, 0);
@@ -99,7 +106,7 @@ export class GrainBlob {
     const places = new Float32Array(this.count * 4), motions = new Float32Array(this.count * 4);
     for (let i = 0; i < this.count; i++) {
       const [x, y, z] = this.randomDirection();
-      const distance = 1.6 + random() * 2.4;
+      const distance = 1 + random() * 1.6;
       places.set([x * distance, y * distance, z * distance * 0.6, 1], i * 4);
       motions[i * 4 + 3] = 0.35 + random() * 0.5;
     }
@@ -108,6 +115,16 @@ export class GrainBlob {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.states[this.current].motion);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, motions);
     // A step may not write to a buffer that is still bound here.
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  }
+
+  /** Chooses the shape to turn into. Change it only while `shaped` is 0, or the grains jump. */
+  setShape({ places, normals }: ShapeGrains): void {
+    const { gl } = this;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shapePlaces);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, places);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shapeNormals);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, normals);
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
   }
 
@@ -156,13 +173,10 @@ export class GrainBlob {
       const reach = 0.85 + 0.6 * Math.max(0, Math.sin(time * crumb.speed + crumb.phase));
       return [crumb.x * reach, crumb.y * reach, crumb.z * reach, crumb.size];
     }));
-    const yaw = time * 0.16, tilt = 0.3 * Math.sin(time * 0.13);
-    const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw), cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
-    gl.uniformMatrix3fv(mover.uniform('turn'), false, [
-      cosYaw, sinYaw * sinTilt, -sinYaw * cosTilt,
-      0, cosTilt, sinTilt,
-      sinYaw, -cosYaw * sinTilt, cosYaw * cosTilt
-    ]);
+    gl.uniformMatrix3fv(mover.uniform('turn'), false, rotation(time * 0.16, 0.3 * Math.sin(time * 0.13)));
+    // A shape only sways, so it can always be recognised.
+    gl.uniformMatrix3fv(mover.uniform('sway'), false, rotation(0.38 * Math.sin(time * 0.7), 0.1 * Math.sin(time * 0.5)));
+    gl.uniform1f(mover.uniform('shaped'), this.shaped);
 
     gl.bindVertexArray(from.moveInput);
     gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, to.output);
@@ -247,16 +261,17 @@ export class GrainBlob {
     const { gl } = this;
     const place = this.buffer(this.count * 16, gl.DYNAMIC_COPY);
     const motion = this.buffer(this.count * 16, gl.DYNAMIC_COPY);
-    const normal = this.buffer(this.count * 12, gl.DYNAMIC_COPY);
+    const normal = this.buffer(this.count * 16, gl.DYNAMIC_COPY);
     const output = gl.createTransformFeedback()!;
     gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, output);
     [place, motion, normal].forEach((buffer, index) => gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, index, buffer));
     gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
-    const shared = { seed: this.seeds, traits: this.traits, place };
     return {
       place, motion, normal, output,
-      moveInput: this.input(this.mover, { ...shared, motion }),
-      drawInput: this.input(this.painter, { ...shared, normal })
+      moveInput: this.input(this.mover, {
+        seed: this.seeds, traits: this.traits, place, motion, shapePlace: this.shapePlaces, shapeNormal: this.shapeNormals
+      }),
+      drawInput: this.input(this.painter, { traits: this.traits, place, normal })
     };
   }
 
@@ -278,7 +293,7 @@ export class GrainBlob {
       const location = gl.getAttribLocation(program, name);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, name === 'normal' ? 3 : 4, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribPointer(location, name === 'shapeNormal' ? 3 : 4, gl.FLOAT, false, 0, 0);
     }
     gl.bindVertexArray(null);
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
@@ -309,4 +324,14 @@ export class GrainBlob {
       }
     };
   }
+}
+
+/** Turns around the upright axis, then nods; column by column, as WebGL reads it. */
+function rotation(yaw: number, tilt: number): number[] {
+  const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw), cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
+  return [
+    cosYaw, sinYaw * sinTilt, -sinYaw * cosTilt,
+    0, cosTilt, sinTilt,
+    sinYaw, -cosYaw * sinTilt, cosYaw * cosTilt
+  ];
 }

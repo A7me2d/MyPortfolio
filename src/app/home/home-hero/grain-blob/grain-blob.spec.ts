@@ -1,4 +1,5 @@
 import { GrainBlob } from './grain-blob';
+import { sampleShape } from './grain-shapes';
 
 const COUNT = 3000;
 const HELD = 100;
@@ -76,6 +77,21 @@ describe('GrainBlob', () => {
     run(0.2);
     expect(averageX()).toBeGreaterThan(held + 0.1);
     expect(grains().some(grain => grain.loose >= HELD)).toBe(false);
+  });
+
+  it('turns into a shape and back into the lump', () => {
+    const whole = countNearMiddle();
+    expect(whole).toBeGreaterThan(50);
+    blob.setShape(sampleShape('circle', COUNT));
+    blob.shaped = 1;
+    run(0.1);
+    // A ring: nothing in the middle, and everything within reach.
+    expect(countNearMiddle()).toBe(0);
+    expect(Math.max(...grains().map(grain => Math.hypot(grain.x, grain.y)))).toBeLessThan(1.5);
+
+    blob.shaped = 0;
+    run(0.1);
+    expect(countNearMiddle()).toBeGreaterThan(whole / 2);
   });
 
   it('is blasted open by a click, even one that ends before the next frame', () => {

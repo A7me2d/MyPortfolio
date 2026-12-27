@@ -230,8 +230,10 @@ $transition-speed: 0.25s;
 }
 
 // Narrow tablets: the longer Arabic labels need every pixel.
-@media (min-width: 768px) and (max-width: 899.98px) {
-    .navbar-nav .nav-link { gap: 0.3rem; padding-inline: 0.45rem; font-size: 0.92rem; }
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .navbar-nav .nav-link { padding-inline: 0.55rem; font-size: 0.92rem; }
+    // No room for the icons beside the words here.
+    .nav-icon { display: none; }
     .navbar-nav .nav-link::before { inset-inline: 0.45rem; }
 }
 

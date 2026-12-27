@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 
 /** The colours of each theme are in `src/styles.scss`; the names are under `themes` in the dictionaries. */
-export const THEMES = ['midnight', 'emerald', 'sunset', 'rose', 'light'] as const;
+export const THEMES = ['midnight', 'emerald', 'sunset', 'rose'] as const;
 export type Theme = (typeof THEMES)[number];
 
 const STORAGE_KEY = 'preferredTheme';

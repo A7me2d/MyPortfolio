@@ -10,8 +10,10 @@ precision highp int;
 
 in vec4 seed;    // direction from the centre, depth inside the blob
 in vec4 traits;  // size, tone, a random number, crumb it belongs to (-1 for none)
-in vec4 place;   // position, how far the surface bulges
+in vec4 place;   // position, how open to the light it is
 in vec4 motion;  // velocity, looseness: 0 in place, above that how long it still drifts, HELD in the hand
+in vec4 shapePlace;   // position in the shape, tone there
+in vec3 shapeNormal;
 
 uniform float time;
 uniform float delta;
@@ -23,10 +25,12 @@ uniform vec3 releaseAt;  // speed of the hand, 1 when it happens in this step
 uniform vec3 burstAt;    // position, 1 when it happens in this step
 uniform vec4 crumbs[${CRUMB_CLUSTERS}];  // position, size
 uniform mat3 turn;
+uniform mat3 sway;
+uniform float shaped;  // 0 for the lump, 1 for the finished shape
 
 out vec4 newPlace;
 out vec4 newMotion;
-out vec3 newNormal;
+out vec4 newNormal;  // where it faces, tone
 
 const float HELD = 100.0;
 const float BRUSH_RADIUS = 0.27;
@@ -88,6 +92,19 @@ void main() {
   }
   home = turn * home;
   normal = turn * normal;
+  float open = smoothstep(0.55, 1.3, bulge) * smoothstep(0.45, 0.98, seed.w);
+  float tone = traits.y;
+
+  if (shaped > 0.0) {
+    // Grains leave one after another and swirl on their way.
+    float late = 0.45 * traits.z;
+    float part = smoothstep(late, late + 0.55, shaped);
+    vec3 swirl = cross(home, vec3(0.3, 1.0, 0.2)) + 0.8 * vec3(noise(u * 3.0), noise(u * 3.0 + 7.0), noise(u * 3.0 + 13.0));
+    home = mix(home, sway * shapePlace.xyz, part) + swirl * 0.45 * part * (1.0 - part);
+    normal = normalize(mix(normal, sway * shapeNormal, part) + 0.0001);
+    open = mix(open, 0.8, part);
+    tone = mix(tone, shapePlace.w, part);
+  }
 
   vec3 position = place.xyz, velocity = motion.xyz;
   float loose = motion.w;
@@ -154,9 +171,9 @@ void main() {
     velocity = vec3(0.0);
     loose = 0.0;
   }
-  newPlace = vec4(position, bulge);
+  newPlace = vec4(position, open);
   newMotion = vec4(velocity, loose);
-  newNormal = normal;
+  newNormal = vec4(normal, tone);
 }`;
 
 /** Moving needs no picture, but a program must have a fragment shader. */
@@ -166,10 +183,9 @@ out vec4 result;
 void main() { result = vec4(0.0); }`;
 
 export const grainVertexShader = `#version 300 es
-in vec4 seed;
 in vec4 traits;
 in vec4 place;
-in vec3 normal;
+in vec4 normal;
 uniform vec2 centre;
 uniform vec2 unit;
 uniform float pixels;
@@ -185,15 +201,15 @@ void main() {
   gl_PointSize = max(1.5, traits.x * grainScale * 2.0 * pixels * nearness);
 
   // Light from the upper left and a little from below. Folds and the inside stay dark.
-  float light = max(0.0, dot(normal, normalize(vec3(-0.5, 0.62, 0.6))));
-  float rim = max(0.0, dot(normal, normalize(vec3(0.5, -0.75, 0.35))));
-  float open = smoothstep(0.55, 1.3, place.w) * smoothstep(0.45, 0.98, seed.w);
+  float light = max(0.0, dot(normal.xyz, normalize(vec3(-0.5, 0.62, 0.6))));
+  float rim = max(0.0, dot(normal.xyz, normalize(vec3(0.5, -0.75, 0.35))));
+  float open = place.w;
   float lit = 0.1 + 0.16 * open + (1.05 * light + 0.35 * rim) * (0.3 + 0.7 * open);
   lit *= 0.65 + 0.7 * traits.z;
   // Multiplying a colour by itself gives a deeper shade of it for the shadows.
   vec3 bright = mix(base * base * 0.5, base, smoothstep(0.05, 0.6, lit)) * (0.4 + 0.8 * min(lit, 1.0));
   bright = mix(bright, hot, smoothstep(0.6, 1.4, lit) * 0.85);
-  color = mix(dark * (0.35 + 1.1 * lit), bright, traits.y);
+  color = mix(dark * (0.35 + 1.1 * lit), bright, normal.w);
 }`;
 
 export const grainFragmentShader = `#version 300 es

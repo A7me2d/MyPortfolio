@@ -1,16 +1,21 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, effect, inject, viewChild } from '@angular/core';
 import { ThemeService } from '../../../shared/theme/theme.service';
 import { BlobPlace, BlobPointer, GrainBlob, Rgb } from './grain-blob';
+import { SHAPES, sampleShape } from './grain-shapes';
+import { ShapeShow } from './shape-show';
 
 /** Tailwind's `lg` breakpoint: from here the text sits beside the blob instead of under it. */
 const WIDE = 1024;
 /** When frames take longer than this on average, the blob gets fewer grains. */
-const SLOW_FRAME = 1 / 40;
-const FEWEST_GRAINS = 14000;
+const SLOW_FRAME = 1 / 28;
+const FEWEST_GRAINS = 30000;
+/** Seconds after which a cursor that doesn't move no longer pushes grains away. */
+const CURSOR_RESTS = 1;
 
 /**
  * The lump of grains behind the Home hero. Moving through it knocks grains off, holding the mouse
- * button takes a piece that can be thrown, and a click or tap blasts a hole. It mends itself.
+ * button takes a piece that can be thrown, and a click or tap blasts a hole. It mends itself, and
+ * while nobody touches it the grains form shapes.
  */
 @Component({
   selector: 'app-grain-blob',
@@ -25,6 +30,8 @@ export class GrainBlobComponent implements AfterViewInit, OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  private readonly show = new ShapeShow(SHAPES.length);
+  private shapeIndex = -1;
   private blob?: GrainBlob;
   private observer?: IntersectionObserver;
   private resizeObserver?: ResizeObserver;
@@ -37,6 +44,7 @@ export class GrainBlobComponent implements AfterViewInit, OnDestroy {
   private averageFrame = 1 / 60;
   private onScreen = false;
   private pointer: BlobPointer | null = null;
+  private pointerStill = 0;
   private pointerTarget: { x: number; y: number } | null = null;
   private press: { x: number; y: number; time: number; held: boolean } | null = null;
 
@@ -117,7 +125,16 @@ export class GrainBlobComponent implements AfterViewInit, OnDestroy {
     this.movePointer(delta);
 
     const blob = this.blob!;
-    blob.step(delta, this.clock, this.pointer);
+    if (this.press?.held) this.show.touch();
+    this.show.update(delta);
+    if (this.shapeIndex !== this.show.index) {
+      this.shapeIndex = this.show.index;
+      blob.setShape(sampleShape(SHAPES[this.shapeIndex], blob.count));
+    }
+    blob.shaped = this.show.amount;
+    this.pointerStill += delta;
+    const isPushing = this.press?.held || this.pointerStill < CURSOR_RESTS;
+    blob.step(delta, this.clock, isPushing ? this.pointer : null);
     blob.draw(this.place());
     // Skips long pauses, such as a tab in the background.
     if (elapsed < 0.25) this.averageFrame += (elapsed - this.averageFrame) * 0.03;
@@ -171,6 +188,8 @@ export class GrainBlobComponent implements AfterViewInit, OnDestroy {
 
   private readonly onMove = (event: PointerEvent): void => {
     this.pointerTarget = this.locate(event);
+    this.pointerStill = 0;
+    if (this.blob!.covers(this.pointerTarget.x, this.pointerTarget.y)) this.show.touch();
     if (event.pointerType !== 'mouse' || this.press) return;
     const overBlob = !this.isControl(event) && this.blob!.covers(this.pointerTarget.x, this.pointerTarget.y);
     this.area!.style.cursor = overBlob ? 'grab' : '';
@@ -180,6 +199,7 @@ export class GrainBlobComponent implements AfterViewInit, OnDestroy {
     if (event.button !== 0 || this.isControl(event)) return;
     const point = this.locate(event);
     if (!this.blob!.covers(point.x, point.y)) return;
+    this.show.touch();
     // A finger also scrolls the page, so only a mouse or pen takes hold.
     const held = event.pointerType !== 'touch';
     this.press = { x: event.clientX, y: event.clientY, time: event.timeStamp, held };
