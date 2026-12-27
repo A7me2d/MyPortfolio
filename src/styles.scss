@@ -16,6 +16,19 @@ body {
   font-family: Arial, Helvetica, sans-serif !important;
 }
 
+// Show scroll-reveal content straight away and stop decorative loops for visitors who ask for less motion.
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .meteors-container {
+    display: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 15px; 
 }

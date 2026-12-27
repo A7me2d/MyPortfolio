@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule, ViewportScroller } from '@angular/common';
-import { CaseStudyField, LanguageText, Project, Technology } from './project.model';
+import { CaseStudyField, LanguageText, Project } from './project.model';
 import { CASE_STUDY_LABELS, PROJECT_FILTERS, PROJECTS } from './project.data';
 import { TranslationService } from '../services/translation.service';
 import { Subscription } from 'rxjs';
@@ -11,8 +11,7 @@ import * as Aos from 'aos';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
-  templateUrl: './myprojects.component.html',
-  styleUrls: ['./myprojects.component.scss']
+  templateUrl: './myprojects.component.html'
 })
 export class MyprojectsComponent implements OnInit, OnDestroy {
   readonly projects: readonly Project[] = PROJECTS;
@@ -44,7 +43,6 @@ export class MyprojectsComponent implements OnInit, OnDestroy {
     this.activeFilter = this.getSavedFilter();
     this.langSub = this.translationService.lang$.subscribe(lang => {
       this.currentLang = lang;
-      this.searchTerm = this.searchTerm.toLocaleLowerCase(lang);
       this.applyFilters();
       setTimeout(() => Aos.refreshHard());
     });
@@ -52,6 +50,7 @@ export class MyprojectsComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.langSub?.unsubscribe();
+    if (this.isModalOpen) document.body.style.overflow = '';
   }
 
   t(key: string): string {
@@ -98,26 +97,14 @@ export class MyprojectsComponent implements OnInit, OnDestroy {
     return project.titleKey || project.title?.en || `${project.category}-${index}`;
   }
 
-  trackTechnology(index: number, technology: Technology): string {
-    return technology.name || String(index);
-  }
-
-  trackFilter(index: number, value: string): string {
-    return value || String(index);
-  }
-
-  trackGalleryImage(index: number, image: string): string {
-    return image || String(index);
-  }
-
   searchProjects(event: Event): void {
-    this.searchTerm = (event.target as HTMLInputElement).value.trim().toLocaleLowerCase(this.currentLang);
+    this.searchTerm = (event.target as HTMLInputElement).value;
     this.applyFilters();
     setTimeout(() => Aos.refreshHard());
   }
 
   applyFilters(): void {
-    const term = this.searchTerm;
+    const term = this.searchTerm.trim().toLocaleLowerCase(this.currentLang);
     this.filteredProjects = this.projects.filter(project => {
       const matchesCategory = this.activeFilter === 'all' ||
         (this.activeFilter === 'professional' ? project.ownership === 'professional' :
@@ -150,7 +137,7 @@ export class MyprojectsComponent implements OnInit, OnDestroy {
     if (!this.isModalOpen) return;
     this.isModalOpen = false;
     this.selectedProject = null;
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
     setTimeout(() => this.triggerElement?.focus());
   }
 

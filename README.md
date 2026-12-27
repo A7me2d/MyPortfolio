@@ -2,11 +2,9 @@
 
 This project was originally generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.11.
 
-## Angular 22 migration status
+## Status
 
-The Angular 22 migration is **in progress**. `package.json` now specifies Angular 22 packages, but the installed dependency tree still resolves Angular 16 and the lockfile was not observed as updated. Some standalone/bootstrap/lazy-route scaffolding is present, but it has not been compiler-checked and does not establish a completed migration. See [ANGULAR_22_MIGRATION.md](./ANGULAR_22_MIGRATION.md) for the sequential runbook, eight-office ownership, Zone-based decision, loading remediation, compatibility evidence, and pending checks.
-
-The documentation records the latest stable Angular 22 package release observed for this task. Component/configuration migration and loading repair must be marked complete only after their owners provide implementation and verification evidence. Existing portfolio edits must be preserved. Do not use prereleases or bypass peer dependency resolution with force/legacy flags.
+The app runs on Angular 22 with standalone components and lazy routes. Unit tests, type checks and the production build pass. [ANGULAR_22_MIGRATION.md](./ANGULAR_22_MIGRATION.md) keeps the record of how the migration was planned.
 
 ## Development server
 

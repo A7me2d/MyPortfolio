@@ -24,6 +24,13 @@ export const PROJECTS: readonly Project[] = [
         ar: 'منتج تطوير شخصي يجمع هذه الأجزاء من سير العمل، وشاركه أحمد مع زملائه للاستخدام العملي.'
       },
       icon: 'fa-solid fa-brain',
+      image: '/assets/openzero/office-desks.webp',
+      gallery: [
+        '/assets/openzero/office-desks.webp',
+        '/assets/openzero/editor.webp',
+        '/assets/openzero/welcome.webp',
+        '/assets/openzero/core-brain.webp'
+      ],
       category: 'personal',
       ownership: 'personal',
       caseStudy: true,
@@ -147,7 +154,7 @@ export const PROJECTS: readonly Project[] = [
     {
       titleKey: 'projects.project1.title',
       descriptionKey: 'projects.project1.description',
-      image: '/assets/image/11.png',
+      image: '/assets/image/11.webp',
       category: 'projects.ecommerce',
       ownership: 'personal',
       technologies: [
@@ -158,12 +165,12 @@ export const PROJECTS: readonly Project[] = [
       ],
       github: 'https://github.com/A7me2d/MyPop-upSale',
       live: 'https://my-pop-up-sale.vercel.app/',
-      gallery: ['/assets/image/11.png']
+      gallery: ['/assets/image/11.webp']
     },
     {
       titleKey: 'projects.project2.title',
       descriptionKey: 'projects.project2.description',
-      image: '/assets/image/QNB.png',
+      image: '/assets/image/QNB.webp',
       category: 'projects.tools',
       ownership: 'personal',
       technologies: [
@@ -172,12 +179,12 @@ export const PROJECTS: readonly Project[] = [
         { name: 'JavaScript', icon: 'fa-brands fa-js' },
         { name: 'API', icon: 'fa-solid fa-plug' }
       ],
-      gallery: ['/assets/image/QNB.png']
+      gallery: ['/assets/image/QNB.webp']
     },
     {
       titleKey: 'projects.project3.title',
       descriptionKey: 'projects.project3.description',
-      image: '/assets/image/QR.png',
+      image: '/assets/image/QR.webp',
       category: 'projects.webapps',
       ownership: 'personal',
       technologies: [
@@ -186,12 +193,12 @@ export const PROJECTS: readonly Project[] = [
         { name: 'JWT', icon: 'fa-solid fa-key' },
         { name: 'Database', icon: 'fa-solid fa-database' }
       ],
-      gallery: ['/assets/image/QR.png']
+      gallery: ['/assets/image/QR.webp']
     },
     {
       titleKey: 'projects.project4.title',
       descriptionKey: 'projects.project4.description',
-      image: '/assets/image/Yummy.png',
+      image: '/assets/image/Yummy.webp',
       category: 'projects.webapps',
       ownership: 'personal',
       technologies: [
@@ -201,7 +208,7 @@ export const PROJECTS: readonly Project[] = [
       ],
       github: 'https://github.com/A7me2d/Yummy-Best',
       live: 'https://yummy-best.vercel.app/',
-      gallery: ['/assets/image/Yummy.png']
+      gallery: ['/assets/image/Yummy.webp']
     },
     {
       titleKey: 'projects.project5.title',
@@ -221,7 +228,7 @@ export const PROJECTS: readonly Project[] = [
     {
       titleKey: 'projects.project6.title',
       descriptionKey: 'projects.project6.description',
-      image: '/assets/image/Weather.png',
+      image: '/assets/image/Weather.webp',
       category: 'projects.webapps',
       ownership: 'personal',
       technologies: [
@@ -232,7 +239,7 @@ export const PROJECTS: readonly Project[] = [
       ],
       github: 'https://github.com/A7me2d/Weather-Website',
       live: 'https://weather-website-roan-theta.vercel.app/',
-      gallery: ['/assets/image/Weather.png']
+      gallery: ['/assets/image/Weather.webp']
     }
   ];
 

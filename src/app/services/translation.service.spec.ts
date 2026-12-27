@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { TranslationService } from './translation.service';
@@ -8,6 +8,7 @@ describe('TranslationService', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
+    localStorage.removeItem('preferredLang');
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()]
     });
@@ -89,6 +90,32 @@ describe('TranslationService', () => {
     expect(service.getCurrentLang()).toBe('ar');
     expect(service.getTranslation('greeting')).toBe('أهلاً');
     expect(document.documentElement.dir).toBe('rtl');
+  });
+
+  it('starts in the saved language and reports when it is ready', async () => {
+    http.expectOne('assets/i18n/en.json').flush({});
+    localStorage.setItem('preferredLang', 'ar');
+    const saved = new TranslationService(TestBed.inject(HttpClient), document);
+    http.expectNone('assets/i18n/en.json');
+    http.expectOne('assets/i18n/ar.json').flush({ greeting: 'أهلاً' });
+
+    await saved.ready;
+    expect(saved.getTranslation('greeting')).toBe('أهلاً');
+    localStorage.removeItem('preferredLang');
+  });
+
+  it('falls back to English when the saved language cannot load at startup', async () => {
+    spyOn(console, 'error');
+    http.expectOne('assets/i18n/en.json').flush({});
+    localStorage.setItem('preferredLang', 'ar');
+    const saved = new TranslationService(TestBed.inject(HttpClient), document);
+    http.expectOne('assets/i18n/ar.json').flush(null, { status: 503, statusText: 'Service Unavailable' });
+    http.expectOne('assets/i18n/en.json').flush({ greeting: 'Hello' });
+
+    await saved.ready;
+    expect(saved.getCurrentLang()).toBe('en');
+    expect(saved.getTranslation('greeting')).toBe('Hello');
+    localStorage.removeItem('preferredLang');
   });
 
   it('returns the key when a translation is missing or is not a string', () => {

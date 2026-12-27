@@ -1,67 +1,19 @@
-<div id="servicds">
+<div id="services">
     <div class="start">
-        <div class="container  text-light">
-            <div class="serv-section p-3">
+        <div class="container text-light">
+            <div class="p-6">
                 <p class="fw-bold firsttxt d-flex align-items-center">{{ t('services.title') }}</p>
-                <h2 class="fw-bold letter mb-4">{{ t('services.subtitle') }}</h2>
-                <div class="row gy-4 pb-3">
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-code"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service1.title') }}</h1>
-                            <p>{{ t('services.service1.description') }}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-walking"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service2.title') }}</h1>
-                            <p>{{ t('services.service2.description') }}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-magnet"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service3.title') }}</h1>
-                            <p>{{ t('services.service3.description') }}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-earth"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service4.title') }}</h1>
-                            <p>{{ t('services.service4.description') }}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-screwdriver"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service5.title') }}</h1>
-                            <p>{{ t('services.service5.description') }}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="detels text-center">
-                            <div class="icon">
-                                <i class="fa-solid fa-dong-sign"></i>
-                            </div>
-                            <h1 class="text-white">{{ t('services.service6.title') }}</h1>
-                            <p>{{ t('services.service6.description') }}</p>
-                        </div>
+                <h1 class="services-title">{{ t('services.subtitle') }}</h1>
+                <div class="row gy-4 pb-6">
+                    <div class="col-lg-4 col-md-6" *ngFor="let service of services">
+                        <article class="detels">
+                            <div class="icon"><i [class]="service.icon" aria-hidden="true"></i></div>
+                            <h2>{{ t('services.' + service.key + '.title') }}</h2>
+                            <p>{{ t('services.' + service.key + '.description') }}</p>
+                        </article>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>

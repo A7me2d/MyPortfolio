@@ -3,11 +3,16 @@ import * as Aos from 'aos';
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { TranslationService } from '../services/translation.service';
 import { Subscription } from 'rxjs';
+import { MeteorsComponent } from '../shared/meteors/meteors.component';
 
 interface PersonalInfo {
   label: string;
   value: string;
   icon: string;
+  /** Phone numbers and emails keep their order inside Arabic text. */
+  ltr?: boolean;
+  /** Takes two columns, for long values. */
+  wide?: boolean;
 }
 
 interface Skill {
@@ -34,15 +39,26 @@ interface Education {
   description: string;
 }
 
+interface TimelineItem {
+  date: string;
+  title: string;
+  place: string;
+  description: string;
+}
+
 @Component({
   selector: 'app-about',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
-  templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss' , './about.component2.scss' , './about.component3.scss']
+  imports: [CommonModule, MeteorsComponent],
+  templateUrl: './about.component.html'
 })
 export class AboutComponent implements OnInit, OnDestroy {
+  readonly profiles = [
+    { name: 'GitHub', url: 'https://github.com/A7me2d', icon: 'fa-brands fa-github' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmed-hany-03b643291/', icon: 'fa-brands fa-linkedin' }
+  ];
+  readonly skillFilters = ['all', 'frontend', 'backend'];
   readonly achievements = [
     {
       icon: 'fa-solid fa-code-branch',
@@ -68,10 +84,10 @@ export class AboutComponent implements OnInit, OnDestroy {
   ];
   personalInfo: PersonalInfo[] = [
     { label: 'about.name', value: 'about.nameValue', icon: 'fa-solid fa-user' },
-    { label: 'about.phone', value: 'about.phoneValue', icon: 'fa-solid fa-phone' },
+    { label: 'about.phone', value: 'about.phoneValue', icon: 'fa-solid fa-phone', ltr: true },
     { label: 'about.city', value: 'about.cityValue', icon: 'fa-solid fa-location-dot' },
     { label: 'about.degree', value: 'about.degreeValue', icon: 'fa-solid fa-graduation-cap' },
-    { label: 'about.email', value: 'about.emailValue', icon: 'fa-solid fa-envelope' },
+    { label: 'about.email', value: 'about.emailValue', icon: 'fa-solid fa-envelope', ltr: true, wide: true },
     { label: 'about.freelance', value: 'about.freelanceValue', icon: 'fa-solid fa-briefcase' }
   ];
 
@@ -81,8 +97,14 @@ export class AboutComponent implements OnInit, OnDestroy {
     { name: 'JavaScript', percentage: 95, icon: 'fa-brands fa-js', category: 'frontend' },
     { name: 'HTML', percentage: 100, icon: 'fa-brands fa-html5', category: 'frontend' },
     { name: 'CSS / SCSS', percentage: 90, icon: 'fa-brands fa-sass', category: 'frontend' },
-    { name: 'RxJS', icon: 'fa-solid fa-code', category: 'frontend' },
     { name: 'Bootstrap', percentage: 100, icon: 'fa-brands fa-bootstrap', category: 'frontend' },
+    { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', category: 'frontend' },
+    { name: 'RxJS', icon: 'fa-solid fa-code', category: 'frontend' },
+    { name: 'NgRx', icon: 'fa-solid fa-layer-group', category: 'frontend' },
+    { name: 'Angular Signals', icon: 'fa-solid fa-wave-square', category: 'frontend' },
+    { name: 'Nx Monorepo', icon: 'fa-solid fa-cubes', category: 'frontend' },
+    { name: 'Jest', icon: 'fa-solid fa-vial', category: 'frontend' },
+    { name: 'Playwright', icon: 'fa-solid fa-masks-theater', category: 'frontend' },
     { name: 'C#', percentage: 70, icon: 'fa-brands fa-microsoft', category: 'backend' },
     { name: 'ASP.NET Core', icon: 'fa-brands fa-microsoft', category: 'backend' },
     { name: 'REST APIs', percentage: 85, icon: 'fa-solid fa-plug', category: 'backend' },
@@ -120,6 +142,8 @@ export class AboutComponent implements OnInit, OnDestroy {
   filteredSkills: Skill[] = [];
   activeFilter: string = 'all';
   currentLang: string;
+  copyMessageKey = '';
+  private copyMessageTimer?: ReturnType<typeof setTimeout>;
   private languageSubscription: Subscription;
 
   constructor(
@@ -135,6 +159,7 @@ export class AboutComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.languageSubscription.unsubscribe();
+    clearTimeout(this.copyMessageTimer);
   }
 
   ngOnInit(): void {
@@ -151,6 +176,25 @@ export class AboutComponent implements OnInit, OnDestroy {
     return this.translationService.getTranslation(key);
   }
 
+  get experienceItems(): TimelineItem[] {
+    return this.experiences.map(item => ({
+      date: this.t(item.date),
+      title: this.t(item.title),
+      place: this.t(item.company),
+      description: this.t(item.description)
+    }));
+  }
+
+  get educationItems(): TimelineItem[] {
+    const arabic = this.currentLang === 'ar';
+    return this.education.map(item => ({
+      date: arabic ? item.dateAr : item.dateEn,
+      title: arabic ? item.degreeAr : item.degreeEn,
+      place: arabic ? item.institutionAr : item.institutionEn,
+      description: item.description
+    }));
+  }
+
   filterSkills(category: string): void {
     this.activeFilter = category;
     if (category === 'all') {
@@ -160,28 +204,16 @@ export class AboutComponent implements OnInit, OnDestroy {
     }
   }
 
-  copyToClipboard(text: string): void {
-    const value = this.t(text);
-    navigator.clipboard.writeText(value).then(() => {
-      this.showCopyFeedback();
-    });
-  }
-
-  private showCopyFeedback(): void {
-    const notification = document.createElement('div');
-    notification.className = 'copy-notification';
-    notification.textContent = 'Copied to clipboard!';
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-      notification.remove();
-    }, 2000);
-  }
-
-  downloadResume(): void {
-    const link = document.createElement('a');
-    link.href = 'assets/image/Ahmed_Hany_cv.pdf';
-    link.download = 'Ahmed_Hany_cv.pdf';
-    link.click();
+  async copyToClipboard(key: string): Promise<void> {
+    let messageKey = 'about.copied';
+    try {
+      // Missing on insecure origins, and can be refused by the visitor.
+      await navigator.clipboard.writeText(this.t(key));
+    } catch {
+      messageKey = 'about.copyFailed';
+    }
+    clearTimeout(this.copyMessageTimer);
+    this.copyMessageKey = messageKey;
+    this.copyMessageTimer = setTimeout(() => this.copyMessageKey = '', 2500);
   }
 }

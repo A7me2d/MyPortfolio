@@ -1,4 +1,11 @@
 {
+  "titles": {
+    "home": "Ahmed Hany | Frontend Engineer, Angular Specialist & Creator of Openzero",
+    "about": "About | Ahmed Hany",
+    "services": "Services | Ahmed Hany",
+    "projects": "Projects | Ahmed Hany",
+    "resume": "Resume | Ahmed Hany"
+  },
   "navbar": {
     "home": "Home",
     "about": "About",
@@ -10,8 +17,8 @@
   "about": {
     "title": "About",
     "subtitle": "LEARN MORE ABOUT ME",
-    "role": "Full-Stack Developer specializing in Angular · Creator of Openzero",
-    "description": "I’m a full-stack developer specializing in Angular. I build maintainable web interfaces, integrate them with backend APIs, and develop Openzero as a personal project.",
+    "role": "Frontend\u00a0Engineer\u00a0· Angular\u00a0Specialist\u00a0· Creator\u00a0of\u00a0Openzero",
+    "description": "I’m a frontend engineer and Angular specialist. I build maintainable web interfaces, integrate them with backend APIs, and develop Openzero as a personal project.",
     "name": "Name:",
     "nameValue": "Ahmed Hany Makram",
     "birthday": "Birthday:",
@@ -19,7 +26,7 @@
     "phone": "Phone:",
     "phoneValue": "+201285033997",
     "city": "City:",
-    "cityValue": "Cairo,Egypt",
+    "cityValue": "Cairo, Egypt",
     "age": "Age:",
     "ageValue": "",
     "degree": "Degree:",
@@ -28,23 +35,26 @@
     "emailValue": "ahmed.karim524382@gmail.com",
     "freelance": "Freelance:",
     "freelanceValue": "",
-    "skills": "SKILLS",
+    "skills": "Skills",
     "frontend": "Frontend",
-    "backend": "BackEnd",
+    "backend": "Backend",
     "all": "All",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "copyFailed": "Could not copy. Please select the text and copy it.",
     "personalInfo": "Personal Information",
     "downloadResume": "Download Resume",
     "experience": "Experience",
     "education": "Education",
     "achievements": "Achievements",
     "experience1": {
-      "date": "Current role",
+      "date": "Nov 2024 – Present",
       "title": "Angular Frontend Developer",
       "company": "Cloud4Rain",
       "description": "Contribute to frontend features for public-sector and enterprise web products, including digital-library interfaces, training workflows, administrative services, and reusable UI components."
     },
     "experience2": {
-      "date": "",
+      "date": "May 2023 – Nov 2024",
       "title": "Teaching Assistant",
       "company": "Higher Technological Institute - Beni Suef",
       "description": "Supported teaching in databases, web development, data structures, and operating systems."
@@ -54,14 +64,14 @@
     "welcome": "Welcome",
     "iam": "I’m",
     "name": "Ahmed Hany.",
-    "tagline": "Full-Stack Developer specializing in Angular · Creator of Openzero",
+    "tagline": "Frontend\u00a0Engineer\u00a0· Angular\u00a0Specialist\u00a0· Creator\u00a0of\u00a0Openzero",
     "storyTitle": "Angular frontend, built around real workflows",
     "storyParagraph1": "I build frontend experiences that make complex workflows clear and usable.",
     "storyParagraph2": "My work focuses on Angular, TypeScript, and frontend interfaces for web products. I contribute to enterprise workflows and build Openzero as a personal development project.",
     "storyParagraph3": "Openzero is my personal development workspace, shaped around planning, implementation, and review.",
     "storyParagraph4": "I focus on thoughtful interface design, maintainable frontend code, and collaboration across product teams.",
     "storyParagraph5": "I value clear requirements, reusable patterns, and interfaces that support the people using them.",
-    "wowExperience": "Think of the last time you were really wowd by a digital experience.",
+    "wowExperience": "Think of the last time you were really wowed by a digital experience.",
     "imagine": "No really, close your eyes and imagine it.",
     "digitalPassion": "We ❤️ digital. We've spent our careers building it. Line by line, deliverable by deliverable and project by project. Take a look at our work and you'll see how we are helping our partners lay the groundwork for the future of digital."
   },
@@ -104,6 +114,7 @@
     "viewDetails": "View Details",
     "techStack": "Tech Stack",
     "noResults": "No projects found",
+    "shown": "Projects shown",
     "github": "GitHub",
     "live": "Live",
     "security": "Security",
@@ -156,13 +167,16 @@
   },
   "resume": {
     "title": "Resume",
-    "subtitle": "Full-Stack Developer specializing in Angular · Creator of Openzero",
+    "subtitle": "Frontend\u00a0Engineer\u00a0· Angular\u00a0Specialist\u00a0· Creator\u00a0of\u00a0Openzero",
     "download": "Download Resume",
-    "openNewTab": "Open in New Tab"
+    "openNewTab": "Open in New Tab",
+    "readFull": "Read the full resume"
   },
   "footer": {
     "developedBy": "Developed by",
     "developerName": "Ahmed Hany",
-    "copyright": "Copyright"
+    "copyright": "Copyright",
+    "social": "Social profiles",
+    "pages": "Site pages"
   }
 }

@@ -1,0 +1,53 @@
+<!-- The video's subject is on the right, so it is mirrored in Arabic to stay opposite the text. -->
+<div class="absolute inset-0 -z-10 overflow-hidden rtl:-scale-x-100" aria-hidden="true">
+  <video *ngIf="isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
+    class="h-[58svh] w-full object-cover md:h-[70svh]" preload="metadata" src="assets/image/video2.mp4" tabindex="-1"></video>
+  <video *ngIf="!isCompactViewport && showBackgroundVideo" #backgroundVideo autoplay loop playsinline muted
+    class="h-full w-full object-cover" preload="metadata" src="assets/image/video.mp4" tabindex="-1"></video>
+  <!-- Small screens fade the video out above the text; wide screens darken the side the text is on. -->
+  <div
+    class="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_24svh,rgb(0_0_0/0.8)_44svh,#000_57svh)] md:bg-[linear-gradient(to_bottom,transparent_36svh,rgb(0_0_0/0.8)_58svh,#000_69svh)] lg:bg-[linear-gradient(to_right,rgb(0_0_0/0.8),rgb(0_0_0/0.4)_55%,transparent_80%)]">
+  </div>
+  <!-- On short phones the text reaches up over the video. -->
+  <div class="absolute inset-0 hidden bg-black/55 max-lg:[@media(max-height:700px)]:block"></div>
+  <div class="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black to-transparent lg:block"></div>
+</div>
+
+<div class="container flex min-h-svh flex-col justify-end pb-14 pt-28 text-white lg:justify-center">
+  <div data-aos="fade-up" data-aos-duration="1000" class="w-full">
+    <p class="m-0 font-slackside text-[clamp(2.25rem,5vw,4.375rem)] font-semibold leading-snug">
+      {{ t('home.welcome') }}
+      <span class="inline-block origin-[70%_70%] motion-safe:animate-wave" aria-hidden="true">👋</span>
+    </p>
+    <h1 class="m-0 font-merienda text-[clamp(2.1rem,5vw,3.125rem)] font-normal leading-snug">
+      {{ t('home.iam') }} <span class="text-blue-400">{{ t('home.name') }}</span>
+    </h1>
+    <!-- Decorative: the tagline below carries the same words for assistive technology. The invisible
+         copy of the longest phrase keeps its space, so typing never moves the content below. -->
+    <p class="typing-effect m-0 grid font-merienda text-[clamp(1.6rem,4.2vw,3rem)] font-bold leading-snug"
+      [attr.lang]="currentLang" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'" aria-hidden="true">
+      <span class="invisible col-start-1 row-start-1 min-w-0">{{ longestWord }}|</span>
+      <span class="col-start-1 row-start-1 min-w-0"><span
+          class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent rtl:bg-gradient-to-l">{{ currentText }}</span><span
+          class="ms-1.5 inline-block h-[1em] w-[3px] bg-purple-400 align-[-0.12em] motion-safe:animate-blink"></span></span>
+    </p>
+    <p class="m-0 max-w-2xl text-balance pt-3 font-slackside text-[clamp(1.25rem,2.4vw,2rem)] leading-normal">
+      {{ t('home.tagline') }}
+      <span class="inline-block motion-safe:animate-heartbeat" aria-hidden="true">❤️</span>
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-5">
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/projects"
+          class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 px-6 font-semibold text-slate-950 no-underline transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 rtl:bg-gradient-to-l">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>{{ t('navbar.projects') }}
+        </a>
+        <a routerLink="/resume"
+          class="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-solid border-white/30 bg-black/40 px-6 font-semibold text-white no-underline backdrop-blur transition hover:border-blue-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>{{ t('navbar.resume') }}
+        </a>
+      </div>
+      <app-social-links [label]="currentLang === 'ar' ? 'حسابات التواصل' : 'Social profiles'" />
+    </div>
+  </div>
+</div>

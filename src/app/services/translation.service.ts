@@ -15,13 +15,16 @@ export class TranslationService {
   private readonly translationCache = new Map<string, TranslationDictionary>();
   private readonly inFlightRequests = new Map<string, Observable<TranslationDictionary>>();
   private requestSequence = 0;
+  private markReady!: () => void;
   lang$ = this.langSubject.asObservable();
+  /** Settles once the first dictionary is active, or once loading one has failed. */
+  readonly ready = new Promise<void>(resolve => this.markReady = resolve);
 
   constructor(
     private http: HttpClient,
     @Inject(DOCUMENT) private document: Document
   ) {
-    this.loadLanguage('en');
+    this.loadLanguage(this.getSavedLanguage());
   }
 
   loadLanguage(lang: string): void {
@@ -61,6 +64,11 @@ export class TranslationService {
       error: error => {
         if (requestSequence === this.requestSequence) {
           console.error('Failed to load translations:', error);
+          if (lang !== 'en' && !this.translationCache.size) {
+            this.loadLanguage('en');
+          } else {
+            this.markReady();
+          }
         }
       }
     });
@@ -88,5 +96,14 @@ export class TranslationService {
     this.document.documentElement.setAttribute('lang', lang);
     this.document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     this.langSubject.next(lang);
+    this.markReady();
+  }
+
+  private getSavedLanguage(): string {
+    try {
+      return localStorage.getItem('preferredLang') === 'ar' ? 'ar' : 'en';
+    } catch {
+      return 'en'; // Storage can be blocked by browser privacy settings.
+    }
   }
 }

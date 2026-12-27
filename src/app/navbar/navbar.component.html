@@ -2,15 +2,15 @@
     [attr.aria-label]="currentLang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'">
     <div class="container">
         <!-- Enhanced Brand -->
-        <a class="navbar-brand" routerLink="/home">
-            <h2 class="brand-text">
+        <a class="navbar-brand" routerLink="/home" (click)="onNavClick('/home')">
+            <span class="brand-text" dir="ltr">
                 <span class="brand-name">Ahmed</span>
                 <span class="brand-accent">Hany</span>
-            </h2>
+            </span>
         </a>
 
         <!-- Enhanced Mobile Toggle -->
-        <button class="navbar-toggle-btn d-md-none" type="button" (click)="toggleMobileMenu()"
+        <button #menuToggle class="navbar-toggle-btn d-md-none" type="button" (click)="toggleMobileMenu()"
             [attr.aria-label]="currentLang === 'ar' ? 'فتح أو إغلاق قائمة التنقل' : 'Toggle navigation menu'"
             aria-controls="primary-navigation"
             [attr.aria-expanded]="!isCollapsed && isMobile">
@@ -33,10 +33,11 @@
             </div> -->
 
             <!-- Nav Links -->
-            <ul class="navbar-nav m-auto mt-2 mt-lg-0">
+            <ul class="navbar-nav mx-auto">
                 <li class="nav-item" *ngFor="let item of navItems">
-                    <a class="nav-link" [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page">
-                        <i class="nav-icon" [class]="item.icon"></i>
+                    <a class="nav-link" [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page"
+                        (click)="onNavClick(item.link)">
+                        <i class="nav-icon" [class]="item.icon" aria-hidden="true"></i>
                         <span>{{ t(item.label) }}</span>
                     </a>
                 </li>
@@ -52,8 +53,8 @@
                 <!-- GitHub Link -->
                 <a href="https://github.com/A7me2d" class="github-link" target="_blank" rel="noopener noreferrer"
                     [attr.aria-label]="currentLang === 'ar' ? 'ملف أحمد هاني على GitHub' : 'Ahmed Hany on GitHub'">
-                    <i class="fa-brands fa-github"></i>
-                    <span class="tooltip">View on GitHub</span>
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span class="github-label" aria-hidden="true">{{ currentLang === 'ar' ? 'عرض على GitHub' : 'View on GitHub' }}</span>
                 </a>
 
                 <!-- Language Toggle -->

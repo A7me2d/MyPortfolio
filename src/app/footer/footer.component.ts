@@ -1,35 +1,27 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslationService } from '../services/translation.service';
+import { SocialLinksComponent } from '../shared/social-links/social-links.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  templateUrl: './footer.component.html',
-  styleUrls: ['./footer.component.scss']
+  imports: [RouterLink, RouterLinkActive, SocialLinksComponent],
+  templateUrl: './footer.component.html'
 })
 export class FooterComponent {
-  currentDate: string;
+  readonly currentYear = new Date().getFullYear();
+  readonly pages = [
+    { link: '/home', label: 'navbar.home' },
+    { link: '/about', label: 'navbar.about' },
+    { link: '/projects', label: 'navbar.projects' },
+    { link: '/resume', label: 'navbar.resume' }
+  ];
 
-  constructor(private translationService: TranslationService) {
-    // مصفوفة تحتوي على أسماء الأشهر
-    const monthNames = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-
-    const today = new Date();
-    const day = today.getDate();
-    const month = today.getMonth(); // نأخذ الشهر بدون إضافة 1 لأن المصفوفة تبدأ من الشهر 0
-    const year = today.getFullYear();
-
-    // تنسيق التاريخ ليظهر كـ "اليوم/اسم الشهر/السنة"
-    this.currentDate = `${day} ${monthNames[month]} ${year}`;
-  }
+  constructor(private translationService: TranslationService) {}
 
   t(key: string): string {
     return this.translationService.getTranslation(key);
   }
-
-  ngOnInit(): void {}
 }
