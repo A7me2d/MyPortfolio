@@ -23,7 +23,7 @@
     width: 100px;
     height: 1px;
     margin-inline-start: 12px;
-    background-color: rgb(96, 165, 250);
+    background-color: rgb(var(--accent));
 }
 .firsttxt{
     font-size: 14px;
@@ -63,7 +63,7 @@
     margin: 0 auto;
     width: 64px;
     height: 64px;
-    background: rgb(96, 165, 250);
+    background: rgb(var(--accent));
     border-radius: 5px;
     transition: all 0.3s ease-out 0s;
     display: flex;
@@ -85,13 +85,13 @@
 }
 
 .detels:hover{
-    background-color: rgba(96, 165, 250, 0.71);
+    background-color: rgb(var(--accent) / 0.71);
     .icon{
         background-color: #ffffff;
-        color: rgb(96, 165, 250);
+        color: rgb(var(--accent));
     }
     .icon::before{
-        background: rgb(96, 165, 250);
+        background: rgb(var(--accent));
     }
 }
 

@@ -4,6 +4,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { TranslationService } from '../services/translation.service';
+import { ThemePickerComponent } from '../shared/theme/theme-picker.component';
 
 interface NavItem {
   link: string;
@@ -15,7 +16,7 @@ interface NavItem {
   selector: 'app-navbar',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ThemePickerComponent],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss' ,'./navbar.component2.scss']
 })
@@ -24,7 +25,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
   isMobile = false;
   isScrolled = false;
   isSearchActive = false;
-  isDarkMode = true;
   currentLang = 'en';
   private langSubscription?: Subscription;
   private readonly routerSubscription: Subscription;
@@ -55,7 +55,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.langSubscription = this.translationService.lang$.subscribe(lang => {
       this.currentLang = lang;
     });
-    this.loadSavedTheme();
   }
 
   ngOnDestroy() {
@@ -80,15 +79,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
     if (isMobile === this.isMobile) return;
     this.isMobile = isMobile;
     this.setMenuOpen(false);
-  }
-
-  private loadSavedTheme() {
-    const savedTheme = this.readPreference('preferredTheme');
-
-    if (savedTheme) {
-      this.isDarkMode = savedTheme === 'dark';
-      this.applyTheme();
-    }
   }
 
   toggleMobileMenu() {
@@ -125,14 +115,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
 
-  private readPreference(key: string): string | null {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  }
-
   private savePreference(key: string, value: string): void {
     try {
       localStorage.setItem(key, value);
@@ -161,16 +143,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
         navLink.style.display = label.includes(searchTerm) ? 'flex' : 'none';
       }
     });
-  }
-
-  toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    this.applyTheme();
-    this.savePreference('preferredTheme', this.isDarkMode ? 'dark' : 'light');
-  }
-
-  private applyTheme() {
-    document.documentElement.setAttribute('data-theme', this.isDarkMode ? 'dark' : 'light');
   }
 
   switchLanguage(lang: string) {

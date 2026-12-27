@@ -1,35 +1,19 @@
-import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
 import { SocialLinksComponent } from '../../shared/social-links/social-links.component';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { TranslationService } from '../../services/translation.service';
-
-/** Tailwind's `lg` breakpoint: below it the text sits under the video instead of beside it. */
-const wideViewport = 1024;
+import { GrainBlobComponent } from './grain-blob/grain-blob.component';
 
 @Component({
   selector: 'app-home-hero',
   standalone: true,
-  imports: [CommonModule, RouterLink, SocialLinksComponent],
+  imports: [RouterLink, SocialLinksComponent, GrainBlobComponent],
   templateUrl: './home-hero.component.html',
   host: { class: 'relative isolate block' },
   changeDetection: ChangeDetectionStrategy.Eager
 })
-export class HomeHeroComponent implements OnInit, OnDestroy {
-  @ViewChild('backgroundVideo')
-  set backgroundVideo(ref: ElementRef<HTMLVideoElement> | undefined) {
-    if (!ref) return;
-    const video = ref.nativeElement;
-    this.ngZone.runOutsideAngular(() => {
-      video.defaultMuted = true;
-      video.muted = true;
-      void video.play()?.catch(() => undefined);
-    });
-  }
-
-  isCompactViewport = typeof window !== 'undefined' && window.innerWidth < wideViewport;
-  readonly showBackgroundVideo: boolean;
+export class HomeHeroComponent implements OnDestroy {
   currentLang = 'en';
   words: string[] = [];
   currentText = '';
@@ -46,24 +30,8 @@ export class HomeHeroComponent implements OnInit, OnDestroy {
   private readonly reduceMotion = typeof window !== 'undefined'
     && typeof window.matchMedia === 'function'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  private resizeFrame: number | null = null;
 
-  private readonly onWindowResize = (): void => {
-    if (this.resizeFrame !== null) return;
-    this.resizeFrame = window.requestAnimationFrame(() => {
-      this.resizeFrame = null;
-      const compact = window.innerWidth < wideViewport;
-      if (compact !== this.isCompactViewport && !this.destroyed) {
-        this.ngZone.run(() => this.isCompactViewport = compact);
-      }
-    });
-  };
-
-  constructor(
-    private translationService: TranslationService,
-    private ngZone: NgZone
-  ) {
-    this.showBackgroundVideo = !this.reduceMotion;
+  constructor(private translationService: TranslationService) {
     this.languageSubscription = this.translationService.lang$.subscribe(lang => {
       this.currentLang = lang;
       this.words = lang === 'ar'
@@ -78,20 +46,10 @@ export class HomeHeroComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit(): void {
-    if (typeof window !== 'undefined') {
-      this.ngZone.runOutsideAngular(() => window.addEventListener('resize', this.onWindowResize, { passive: true }));
-    }
-  }
-
   ngOnDestroy(): void {
     this.destroyed = true;
     this.languageSubscription?.unsubscribe();
     this.clearTypingTimers();
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('resize', this.onWindowResize);
-      if (this.resizeFrame !== null) window.cancelAnimationFrame(this.resizeFrame);
-    }
   }
 
   private scheduleTyping(callback: () => void, delay: number): void {

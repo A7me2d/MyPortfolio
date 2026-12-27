@@ -12,18 +12,18 @@
                 <div>
                     <div data-aos="fade-up">
                         <h2 id="home-story-title"
-                            class="m-0 text-balance font-merienda text-[clamp(1.9rem,3.6vw,2.9rem)] font-medium leading-tight text-white rtl:leading-snug">
+                            class="m-0 text-balance font-merienda text-[clamp(1.9rem,3.6vw,2.9rem)] font-medium leading-tight text-ink rtl:leading-snug">
                             {{ t('home.storyTitle') }}</h2>
-                        <span class="mt-5 block h-1 w-24 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 rtl:bg-gradient-to-l"
+                        <span class="mt-5 block h-1 w-24 rounded-full bg-gradient-to-r from-accent to-accent-2 rtl:bg-gradient-to-l"
                             aria-hidden="true"></span>
-                        <p class="mb-0 mt-7 text-xl leading-relaxed text-blue-100 lg:text-2xl lg:leading-relaxed">
+                        <p class="mb-0 mt-7 text-xl leading-relaxed text-accent-pale lg:text-2xl lg:leading-relaxed">
                             {{ t('home.storyParagraph1') }}</p>
                     </div>
-                    <ul class="mb-0 mt-8 list-none divide-x-0 divide-y divide-solid divide-white/10 p-0">
+                    <ul class="mb-0 mt-8 list-none divide-x-0 divide-y divide-solid divide-ink/10 p-0">
                         @for (item of highlights; track item.text) {
                         <li class="flex items-start gap-4 py-5" data-aos="fade-up">
-                            <i class="w-6 flex-none pt-1.5 text-center text-lg text-blue-400" [class]="item.icon" aria-hidden="true"></i>
-                            <p class="m-0 text-base leading-relaxed text-slate-300 lg:text-lg lg:leading-relaxed">{{ t(item.text) }}</p>
+                            <i class="w-6 flex-none pt-1.5 text-center text-lg text-accent" [class]="item.icon" aria-hidden="true"></i>
+                            <p class="m-0 text-base leading-relaxed text-copy lg:text-lg lg:leading-relaxed">{{ t(item.text) }}</p>
                         </li>
                         }
                     </ul>
@@ -45,16 +45,16 @@
 
         <section class="container flex flex-col items-start pb-20 pt-6 lg:pb-32">
             <p data-aos="fade-up"
-                class="m-0 w-fit max-w-4xl text-balance bg-gradient-to-r from-pink-400 to-blue-400 bg-clip-text py-2 font-merienda text-[clamp(1.6rem,4vw,3.25rem)] leading-snug text-transparent rtl:bg-gradient-to-l">
+                class="m-0 w-fit max-w-4xl text-balance bg-gradient-to-r from-accent-3 to-accent bg-clip-text py-2 font-merienda text-[clamp(1.6rem,4vw,3.25rem)] leading-snug text-transparent rtl:bg-gradient-to-l">
                 {{ t('home.wowExperience') }}</p>
             <p data-aos="fade-up"
-                class="mb-0 mt-6 w-fit max-w-4xl self-end text-balance bg-gradient-to-r from-pink-400 to-blue-400 bg-clip-text py-2 text-right font-merienda text-[clamp(1.6rem,4vw,3.25rem)] leading-snug text-transparent rtl:bg-gradient-to-l rtl:text-left lg:mt-10">
+                class="mb-0 mt-6 w-fit max-w-4xl self-end text-balance bg-gradient-to-r from-accent-3 to-accent bg-clip-text py-2 text-right font-merienda text-[clamp(1.6rem,4vw,3.25rem)] leading-snug text-transparent rtl:bg-gradient-to-l rtl:text-left lg:mt-10">
                 {{ t('home.imagine') }}</p>
             <div data-aos="fade-up" class="mx-auto mt-14 flex max-w-3xl flex-col items-center gap-8 text-center lg:mt-24">
-                <p class="m-0 text-pretty text-lg leading-relaxed text-slate-200 lg:text-xl lg:leading-relaxed">
+                <p class="m-0 text-pretty text-lg leading-relaxed text-copy-strong lg:text-xl lg:leading-relaxed">
                     {{ t('home.digitalPassion') }}</p>
                 <a routerLink="/projects"
-                    class="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-solid border-blue-300/50 px-7 font-semibold text-white no-underline transition hover:border-blue-300 hover:bg-blue-400/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+                    class="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-solid border-accent-soft/50 px-7 font-semibold text-ink no-underline transition hover:border-accent-soft hover:bg-accent/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
                     {{ t('navbar.projects') }}
                     <i class="fa-solid fa-arrow-right rtl:-scale-x-100" aria-hidden="true"></i>
                 </a>

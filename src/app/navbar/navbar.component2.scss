@@ -1,6 +1,5 @@
 // The phone menu: toggle button, drawer and backdrop.
-$primary-color: rgb(96, 165, 250);
-$secondary-color: rgb(192, 132, 252);
+$primary-color: rgb(var(--accent));
 $transition-speed: 0.3s;
 
 .navbar-toggle-btn {
@@ -30,7 +29,7 @@ $transition-speed: 0.3s;
             width: 25px;
             height: 3px;
             border-radius: 3px;
-            background: #fff;
+            background: rgb(var(--ink));
             transition: transform $transition-speed ease, opacity $transition-speed ease;
         }
 
@@ -74,8 +73,8 @@ $transition-speed: 0.3s;
         padding: 5rem 1.25rem 1.25rem;
         overflow-y: auto;
         overscroll-behavior: contain;
-        border-inline-start: 1px solid #9bbcff28;
-        background: linear-gradient(160deg, #161c30, #10131f 60%);
+        border-inline-start: 1px solid rgb(var(--ink) / 0.12);
+        background: linear-gradient(160deg, rgb(var(--surface-2)), rgb(var(--surface)) 60%);
         visibility: hidden;
         transform: translateX(var(--drawer-hidden));
         transition: transform $transition-speed ease, visibility 0s $transition-speed;
@@ -118,7 +117,7 @@ $transition-speed: 0.3s;
         .nav-icon { font-size: 1.05rem; }
     }
 
-    // Language and GitHub sit at the bottom, near the thumb.
+    // Theme, language and GitHub sit at the bottom, near the thumb.
     .nav-actions {
         flex-direction: column;
         align-items: stretch;
@@ -127,7 +126,7 @@ $transition-speed: 0.3s;
         margin-block-start: auto;
         margin-inline-start: 0;
         padding-top: 1rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid rgb(var(--ink) / 0.1);
     }
 
     .github-link {
@@ -150,7 +149,7 @@ $transition-speed: 0.3s;
     .navbar-nav .nav-link { min-height: 48px; padding: 0.5rem 0.75rem; font-size: 1rem; }
 }
 
-// Styles for the search box and theme button that are commented out in the template.
+// Styles for the search box that is commented out in the template.
 .search-container {
     position: relative;
     display: flex;
@@ -200,36 +199,6 @@ $transition-speed: 0.3s;
 
         &:hover {
             color: $primary-color;
-        }
-    }
-}
-
-.theme-toggle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: transparent;
-    color: rgba(255, 255, 255, 0.7);
-    transition: all $transition-speed ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-
-    &:hover {
-        border-color: $primary-color;
-        color: $primary-color;
-        box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
-        transform: rotate(180deg);
-    }
-
-    i {
-        transition: all $transition-speed ease;
-        font-size: 1.1rem;
-
-        &.sun {
-            transform: rotate(180deg);
         }
     }
 }

@@ -2,14 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
+// Themes. Values are "red green blue" so that Tailwind can add transparency; tailwind.config.js
+// turns each one into classes such as bg-page and text-accent. The --grain colours are for the
+// lump of grains on Home. To add a theme, add a block here, its id in shared/theme/theme.service.ts
+// and its name under "themes" in both dictionaries.
+:root,
+[data-theme] {
+  --page: 0 0 0;
+  --page-alt: 10 10 10;
+  --surface: 16 19 31;
+  --surface-2: 23 28 51;
+  --card: rgb(var(--ink) / 0.04);
+  --bar: 12 15 26;
+  --ink: 255 255 255;
+  --copy-strong: 226 232 240;
+  --copy: 203 213 225;
+  --faint: 148 163 184;
+  --accent: 96 165 250;
+  --accent-soft: 147 197 253;
+  --accent-pale: 191 219 254;
+  --accent-2: 192 132 252;
+  --accent-3: 244 114 182;
+  --on-accent: 2 6 23;
+  --glow: 59 80 160;
+  --glow-2: 110 70 170;
+  --grain: 255 160 12;
+  --grain-hot: 255 220 88;
+  --grain-dark: 20 22 31;
+}
+
+[data-theme='emerald'] {
+  --surface: 13 23 22;
+  --surface-2: 16 42 38;
+  --bar: 8 19 18;
+  --accent: 52 211 153;
+  --accent-soft: 110 231 183;
+  --accent-pale: 167 243 208;
+  --accent-2: 34 211 238;
+  --accent-3: 190 242 100;
+  --glow: 16 110 85;
+  --glow-2: 14 95 120;
+  --grain: 24 196 138;
+  --grain-hot: 172 255 214;
+  --grain-dark: 12 24 24;
+}
+
+[data-theme='sunset'] {
+  --surface: 27 18 17;
+  --surface-2: 54 29 26;
+  --bar: 23 14 13;
+  --accent: 251 146 60;
+  --accent-soft: 253 186 116;
+  --accent-pale: 254 215 170;
+  --accent-2: 244 114 182;
+  --accent-3: 250 204 21;
+  --glow: 150 72 34;
+  --glow-2: 140 45 85;
+  --grain: 255 110 52;
+  --grain-hot: 255 206 128;
+  --grain-dark: 32 16 20;
+}
+
+[data-theme='rose'] {
+  --surface: 26 16 24;
+  --surface-2: 51 25 44;
+  --bar: 22 12 20;
+  --accent: 251 113 133;
+  --accent-soft: 253 164 175;
+  --accent-pale: 254 205 211;
+  --accent-2: 167 139 250;
+  --accent-3: 240 171 252;
+  --glow: 145 40 75;
+  --glow-2: 95 50 150;
+  --grain: 248 72 122;
+  --grain-hot: 255 190 214;
+  --grain-dark: 30 15 28;
+}
+
 html,
 body {
-  background-color: #0a0a0a;
+  background-color: rgb(var(--page-alt));
 }
 
 .colorh2 {
   font-family: "Merienda", cursive !important;
-  color: rgb(96, 165, 250);
+  color: rgb(var(--accent));
 }
 
 .colorh1 {
@@ -34,14 +111,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, rgb(192, 132, 252), rgb(96, 165, 250), rgb(192, 132, 252));
+  background: linear-gradient(to bottom, rgb(var(--accent-2)), rgb(var(--accent)), rgb(var(--accent-2)));
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, rgb(192, 132, 252), rgb(124, 77, 255), rgb(192, 132, 252));
+  background: rgb(var(--accent));
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: rgb(var(--page-alt));
 }

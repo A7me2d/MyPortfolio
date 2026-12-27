@@ -1,0 +1,18 @@
+<button #trigger type="button" (click)="isOpen = !isOpen" [attr.aria-label]="t('themes.choose')" [attr.aria-expanded]="isOpen" aria-controls="theme-list"
+  class="inline-flex h-11 w-11 items-center justify-center rounded-full border-0 bg-transparent text-xl text-copy-strong transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft max-md:hidden">
+  <i class="fa-solid fa-palette" aria-hidden="true"></i>
+</button>
+
+<div id="theme-list" role="group" [attr.aria-label]="t('themes.choose')" [class.md:hidden]="!isOpen"
+  class="flex justify-between md:absolute md:end-0 md:top-[calc(100%+1.25rem)] md:w-48 md:flex-col md:rounded-2xl md:border md:border-solid md:border-ink/15 md:bg-surface md:p-2 md:shadow-xl md:shadow-black/40">
+  @for (name of themes; track name) {
+  <button type="button" (click)="theme.use(name)" [attr.aria-pressed]="theme.current() === name"
+    class="group flex min-h-11 min-w-11 items-center gap-3 rounded-xl border-0 bg-transparent text-start text-[0.95rem] font-semibold text-copy-strong transition-colors hover:bg-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-soft aria-pressed:text-ink max-md:justify-center md:px-3">
+    <!-- Its own data-theme gives each dot the colours of the theme it stands for. -->
+    <span [attr.data-theme]="name" aria-hidden="true"
+      class="h-7 w-7 flex-none rounded-full border border-solid border-faint bg-[linear-gradient(135deg,rgb(var(--page))_38%,rgb(var(--accent))_38%_69%,rgb(var(--accent-2))_69%)] group-aria-pressed:outline group-aria-pressed:outline-2 group-aria-pressed:outline-offset-2 group-aria-pressed:outline-accent md:h-6 md:w-6"></span>
+    <span class="max-md:sr-only md:flex-1">{{ t('themes.' + name) }}</span>
+    <i class="fa-solid fa-check invisible text-sm text-accent group-aria-pressed:visible max-md:hidden" aria-hidden="true"></i>
+  </button>
+  }
+</div>

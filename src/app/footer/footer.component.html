@@ -1,13 +1,13 @@
-<footer class="relative z-[1000] bg-[#0a0a0a] text-slate-300">
-  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/70 to-transparent" aria-hidden="true"></div>
+<footer class="relative z-[1000] bg-page-alt text-copy">
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" aria-hidden="true"></div>
 
   <div class="container grid justify-items-center gap-8 py-12 text-center lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:text-start">
     <div class="lg:justify-self-start">
-      <p class="m-0 w-fit bg-gradient-to-r from-white to-blue-400 bg-clip-text py-1 font-merienda text-2xl font-bold text-transparent max-lg:mx-auto rtl:bg-gradient-to-l">
+      <p class="m-0 w-fit bg-gradient-to-r from-ink to-accent bg-clip-text py-1 font-merienda text-2xl font-bold text-transparent max-lg:mx-auto rtl:bg-gradient-to-l">
         {{ t('footer.developerName') }}</p>
       <a [href]="'mailto:' + t('about.emailValue')"
-        class="inline-flex min-h-11 items-center gap-2.5 rounded text-slate-300 no-underline transition-colors hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-        <i class="fa-solid fa-envelope text-blue-400" aria-hidden="true"></i>
+        class="inline-flex min-h-11 items-center gap-2.5 rounded text-copy no-underline transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
+        <i class="fa-solid fa-envelope text-accent" aria-hidden="true"></i>
         <bdi dir="ltr">{{ t('about.emailValue') }}</bdi>
       </a>
     </div>
@@ -17,7 +17,7 @@
         @for (page of pages; track page.link) {
         <li>
           <a [routerLink]="page.link" routerLinkActive ariaCurrentWhenActive="page"
-            class="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-slate-300 no-underline transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 aria-[current=page]:text-blue-300">
+            class="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-copy no-underline transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft aria-[current=page]:text-accent-soft">
             {{ t(page.label) }}</a>
         </li>
         }
@@ -27,9 +27,9 @@
     <app-social-links class="lg:justify-self-end" variant="footer" [label]="t('footer.social')" />
   </div>
 
-  <div class="border-0 border-t border-solid border-white/10">
-    <div class="container flex flex-col items-center justify-between gap-1 py-5 text-sm text-slate-400 sm:flex-row">
-      <p class="m-0">{{ t('footer.developedBy') }} <b class="font-semibold text-slate-200">{{ t('footer.developerName') }}</b></p>
+  <div class="border-0 border-t border-solid border-ink/10">
+    <div class="container flex flex-col items-center justify-between gap-1 py-5 text-sm text-faint sm:flex-row">
+      <p class="m-0">{{ t('footer.developedBy') }} <b class="font-semibold text-copy-strong">{{ t('footer.developerName') }}</b></p>
       <p class="m-0">{{ t('footer.copyright') }} &copy; {{ currentYear }}</p>
     </div>
   </div>
