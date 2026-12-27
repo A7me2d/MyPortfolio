@@ -1,12 +1,33 @@
-<section class="resume-section">
+<main id="resume" class="min-h-screen bg-black bg-[radial-gradient(ellipse_80%_45rem_at_50%_0%,rgb(59_80_160/0.35),transparent)] pb-20 pt-32 text-white lg:pb-28 lg:pt-40">
   <div class="container">
-    <div class="section-header" data-aos="fade-up">
-      <h2 class="section-title">{{ t('resume.title') }}</h2>
-      <p class="section-subtitle">{{ t('resume.subtitle') }}</p>
-    </div>
-    <div class="resume-frame-wrapper" data-aos="fade-up" data-aos-delay="200">
-      <iframe [src]="resumeSafeUrl" class="resume-frame" title="Ahmed Hany Resume"
-              loading="lazy" aria-label="Resume PDF viewer"></iframe>
-    </div>
+    <header class="text-center">
+      <h1 class="m-0 mx-auto w-fit bg-gradient-to-r from-white to-blue-400 bg-clip-text py-1 text-[clamp(2.25rem,6vw,3.75rem)] font-bold leading-tight text-transparent rtl:bg-gradient-to-l">
+        {{ t('resume.title') }}</h1>
+      <p class="m-0 mt-3 text-balance font-merienda text-xl leading-snug text-blue-300 lg:text-2xl">{{ t('resume.subtitle') }}</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a [href]="resumeUrl" download="Ahmed_Hany_cv.pdf"
+          class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 px-6 font-semibold text-slate-950 no-underline transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 rtl:bg-gradient-to-l">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>{{ t('resume.download') }}
+        </a>
+        <a [href]="resumeUrl" target="_blank" rel="noopener"
+          class="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-solid border-white/25 bg-white/5 px-6 font-semibold text-white no-underline transition-colors hover:border-blue-300 hover:bg-blue-400/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{{ t('resume.openNewTab') }}
+        </a>
+      </div>
+    </header>
+
+    @if (showViewer) {
+    <iframe [src]="viewerUrl" [title]="t('resume.title')"
+      class="mx-auto mt-12 block h-[85vh] min-h-[32rem] w-full max-w-5xl rounded-2xl border border-solid border-white/15 bg-[#10131f] shadow-[0_1.5rem_5rem_rgb(96_165_250/0.15)]"></iframe>
+    } @else {
+    <!-- Phone browsers cannot show a whole PDF inside a page, so they get page one as a link to the file. -->
+    <a [href]="resumeUrl" target="_blank" rel="noopener"
+      class="mx-auto mt-10 block max-w-2xl overflow-hidden rounded-2xl border border-solid border-white/15 bg-[#10131f] text-white no-underline shadow-[0_1.5rem_5rem_rgb(96_165_250/0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+      <img src="assets/image/resume-page-1.webp" alt="" width="1000" height="1295" decoding="async" class="block h-auto w-full">
+      <span class="flex min-h-14 items-center justify-center gap-2.5 px-4 font-semibold">
+        {{ t('resume.readFull') }}<i class="fa-solid fa-arrow-up-right-from-square text-sm text-blue-300" aria-hidden="true"></i>
+      </span>
+    </a>
+    }
   </div>
-</section>
+</main>

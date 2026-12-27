@@ -1,23 +1,36 @@
-<footer class="text-center p-3 bottom-0 m-auto">
-  <div class="container">
-    <div class="row d-flex align-items-center justify-content-between">
-      <div class=" col-md-4 col-sm-6">
-        <p>{{ t('footer.developedBy') }} <b>{{ t('footer.developerName') }}</b></p>
-      </div>
-      <div class=" col-md-4 col-sm-6">
-        <p>{{ t('footer.copyright') }} &copy; {{ currentDate }}</p>
-      </div>
-      <div class=" col-md-4 col-sm-6">
-        <ul class="list-unstyled d-flex justify-content-center align-items-center">
-          <li class="px-2"><a href="https://www.facebook.com/profile.php?id=100006490234174&mibextid=LQQJ4d"><i
-                class="fa-brands fa-facebook"></i></a></li>
-          <li class="px-2"><a href="Https://wa.me/+201285033997"><i class="fa-brands fa-whatsapp"></i></a>
-          </li>
-          <li class="px-2"><a href="https://www.instagram.com/ahmedhany.9?igsh=MWRyaGVhNHgzeG5sdQ%3D%3D&utm_source=qr"><i
-                class="fa-brands fa-instagram"></i></a></li>
-          <li class="px-2"><a href="https://www.linkedin.com/in/ahmed-hany-03b643291/"><i class="fa-brands fa-linkedin"></i></a></li>
-        </ul>
-      </div>
+<footer class="relative z-[1000] bg-[#0a0a0a] text-slate-300">
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/70 to-transparent" aria-hidden="true"></div>
+
+  <div class="container grid justify-items-center gap-8 py-12 text-center lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:text-start">
+    <div class="lg:justify-self-start">
+      <p class="m-0 w-fit bg-gradient-to-r from-white to-blue-400 bg-clip-text py-1 font-merienda text-2xl font-bold text-transparent max-lg:mx-auto rtl:bg-gradient-to-l">
+        {{ t('footer.developerName') }}</p>
+      <a [href]="'mailto:' + t('about.emailValue')"
+        class="inline-flex min-h-11 items-center gap-2.5 rounded text-slate-300 no-underline transition-colors hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+        <i class="fa-solid fa-envelope text-blue-400" aria-hidden="true"></i>
+        <bdi dir="ltr">{{ t('about.emailValue') }}</bdi>
+      </a>
+    </div>
+
+    <nav [attr.aria-label]="t('footer.pages')">
+      <ul class="m-0 flex list-none flex-wrap justify-center gap-x-2 gap-y-1 p-0">
+        @for (page of pages; track page.link) {
+        <li>
+          <a [routerLink]="page.link" routerLinkActive ariaCurrentWhenActive="page"
+            class="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-slate-300 no-underline transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 aria-[current=page]:text-blue-300">
+            {{ t(page.label) }}</a>
+        </li>
+        }
+      </ul>
+    </nav>
+
+    <app-social-links class="lg:justify-self-end" variant="footer" [label]="t('footer.social')" />
+  </div>
+
+  <div class="border-0 border-t border-solid border-white/10">
+    <div class="container flex flex-col items-center justify-between gap-1 py-5 text-sm text-slate-400 sm:flex-row">
+      <p class="m-0">{{ t('footer.developedBy') }} <b class="font-semibold text-slate-200">{{ t('footer.developerName') }}</b></p>
+      <p class="m-0">{{ t('footer.copyright') }} &copy; {{ currentYear }}</p>
     </div>
   </div>
 </footer>

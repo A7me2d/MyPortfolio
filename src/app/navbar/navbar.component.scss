@@ -1,342 +1,244 @@
-// Variables
+// The bar itself. The phone drawer is in navbar.component2.scss.
 $primary-color: rgb(96, 165, 250);
 $secondary-color: rgb(192, 132, 252);
-$dark-bg: #0a0a0a;
-$glass-bg: rgba(10, 10, 10, 0.85);
-$transition-speed: 0.3s;
+$accent-gradient: linear-gradient(135deg, $primary-color, $secondary-color);
+$transition-speed: 0.25s;
 
-// Base Styles
-a {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-weight: 800;
-}
+.navbar {
+    padding: 1rem 0;
 
-// Navbar Container
-
-
-
-
-.nav-item {
-    animation: fadeInUp 0.5s ease forwards;
-    opacity: 0;
-
-    @for $i from 1 through 4 {
-        &:nth-child(#{$i}) {
-            animation-delay: #{$i * 0.1}s;
-        }
-    }
-}
-
-.nav-link {
-    position: relative;
-    padding: 0.75rem 1.5rem;
-    transition: all $transition-speed ease;
-    border-radius: 25px;
-    color: rgba(255, 255, 255, 0.8);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1rem;
-
-    .nav-icon {
-        font-size: 0.9rem;
-        opacity: 0.7;
-        transition: all $transition-speed ease;
+    // The background is a layer of its own: a blur on the bar would trap the fixed drawer inside it.
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transition: opacity $transition-speed ease;
     }
 
     &::before {
-        content: '';
-        position: absolute;
-        bottom: 5px;
-        left: 50%;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, $secondary-color, $primary-color);
-        transition: all $transition-speed ease;
-        transform: translateX(-50%);
+        background: linear-gradient(to bottom, rgba(12, 16, 28, 0.86), rgba(12, 16, 28, 0));
     }
 
-    &:hover::before,
-    &.active::before {
-        width: 80%;
+    &::after {
+        border-bottom: 1px solid #9bbcff28;
+        background: rgba(12, 15, 26, 0.8);
+        backdrop-filter: blur(18px) saturate(1.3);
+        opacity: 0;
+    }
+
+    &.scrolled::before { opacity: 0; }
+    &.scrolled::after { opacity: 1; }
+}
+
+.navbar > .container {
+    --bs-gutter-x: 0;
+    padding-inline: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.navbar-brand {
+    border-radius: 0.5rem;
+
+    .brand-text {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.2;
+        background: linear-gradient(135deg, #fff, $primary-color);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: filter $transition-speed ease;
+    }
+
+    .brand-name {
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .brand-accent {
+        font-family: "Merienda", cursive;
+        color: $primary-color;
+        -webkit-text-fill-color: $primary-color;
+    }
+
+    &:hover .brand-text { filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5)); }
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.15rem, 0.6vw, 0.5rem);
+}
+
+// Prefixed with .navbar-nav so it wins over Bootstrap's own link padding.
+.navbar-nav .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem clamp(0.5rem, 1.6vw - 0.3rem, 1.1rem);
+    border-radius: 25px;
+    color: #d5dbea;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color $transition-speed ease, background-color $transition-speed ease;
+
+    .nav-icon {
+        width: 1.25em;
+        color: #97a3bf;
+        font-size: 0.9rem;
+        text-align: center;
+        transition: color $transition-speed ease;
+    }
+
+    // Underline that grows from the middle.
+    &::before {
+        content: '';
+        position: absolute;
+        inset-inline: 1.1rem;
+        bottom: 5px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, $secondary-color, $primary-color);
+        transform: scaleX(0);
+        transition: transform $transition-speed ease;
     }
 
     &.active {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(192, 132, 252, 0.2));
+        background: rgba(96, 165, 250, 0.14);
         color: #fff;
-        box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
-        animation: pulse 2s infinite;
-
-        .nav-icon {
-            opacity: 1;
-            color: $primary-color;
-        }
     }
 
-    &:hover {
-        transform: translateY(-2px);
-        color: $primary-color;
-
-        .nav-icon {
-            opacity: 1;
-            color: $primary-color;
-        }
-    }
+    &.active .nav-icon { color: $primary-color; }
+    &.active::before { transform: none; }
 }
 
-// Nav Actions
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-left: 1rem;
-
-    [dir="rtl"] & {
-        margin-left: 0;
-        margin-right: 1rem;
-    }
+    gap: clamp(0.4rem, 1vw, 1rem);
+    margin-inline-start: clamp(0.4rem, 1vw, 1rem);
 }
 
-// Theme Toggle
-.theme-toggle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: transparent;
-    color: rgba(255, 255, 255, 0.7);
-    transition: all $transition-speed ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-
-    &:hover {
-        border-color: $primary-color;
-        color: $primary-color;
-        box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
-        transform: rotate(180deg);
-    }
-
-    i {
-        transition: all $transition-speed ease;
-        font-size: 1.1rem;
-
-        &.sun {
-            transform: rotate(180deg);
-        }
-    }
-}
-
-// GitHub Link
 .github-link {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255, 255, 255, 0.7);
-    transition: all $transition-speed ease;
-    position: relative;
-    text-decoration: none;
+    gap: 0.75rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #d5dbea;
     font-size: 1.5rem;
+    text-decoration: none;
+    transition: color $transition-speed ease, background-color $transition-speed ease;
+}
 
-    &:hover {
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border: 1px solid #b4c9f23b;
+    border-radius: 2rem;
+    background: #12182799;
+}
+
+.lang-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    color: #d5dbea;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color $transition-speed ease, background-color $transition-speed ease;
+
+    // Dark text: white is too faint on this light gradient.
+    &.active {
+        background: $accent-gradient;
+        color: #101a35;
+    }
+}
+
+.navbar-brand:focus-visible,
+.navbar-nav .nav-link:focus-visible,
+.github-link:focus-visible,
+.lang-btn:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .navbar-nav .nav-link:hover {
         color: #fff;
-        background: rgba(255, 255, 255, 0.1);
-        transform: scale(1.1);
-        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+
+        .nav-icon { color: $primary-color; }
+        &::before { transform: none; }
     }
 
-    .tooltip {
-        position: absolute;
-        bottom: -35px;
-        left: 50%;
-        transform: translateX(-50%) translateY(10px);
-        background: linear-gradient(135deg, $primary-color, $secondary-color);
+    .github-link:hover,
+    .lang-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.1);
         color: #fff;
-        padding: 0.25rem 0.75rem;
-        border-radius: 5px;
-        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 768px) {
+    // Label shown just below the bar.
+    .github-label {
+        position: absolute;
+        top: calc(100% + 1.6rem);
+        left: 50%;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid #9bbcff40;
+        border-radius: 1rem;
+        background: #141a2c;
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
         opacity: 0;
         pointer-events: none;
-        transition: all $transition-speed ease;
-        white-space: nowrap;
-        font-weight: 500;
+        transform: translate(-50%, -0.35rem);
+        transition: opacity $transition-speed ease, transform $transition-speed ease;
     }
 
-    &:hover .tooltip {
+    .github-link:hover .github-label,
+    .github-link:focus-visible .github-label {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: translate(-50%, 0);
     }
 }
 
-// Language Toggle
-.lang-toggle {
-    display: flex;
-    gap: 0.25rem;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 0.25rem;
-    border-radius: 25px;
-    backdrop-filter: blur(5px);
-
-    .lang-btn {
-        border: none;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.7);
-        padding: 0.5rem 0.75rem;
-        border-radius: 20px;
-        transition: all $transition-speed ease;
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        cursor: pointer;
-        font-size: 0.85rem;
-        font-weight: 600;
-
-        .lang-icon {
-            font-size: 1rem;
-        }
-
-        &.active {
-            background: linear-gradient(135deg, $primary-color, $secondary-color);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.4);
-        }
-
-        &:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-        }
-    }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .navbar-brand .brand-text { font-size: 1.45rem; }
 }
 
-// Mobile Backdrop
-.mobile-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: all $transition-speed ease;
-    z-index: 1040;
-
-    &.active {
-        opacity: 1;
-        pointer-events: auto;
-    }
+// Narrow tablets: the longer Arabic labels need every pixel.
+@media (min-width: 768px) and (max-width: 899.98px) {
+    .navbar-nav .nav-link { gap: 0.3rem; padding-inline: 0.45rem; font-size: 0.92rem; }
+    .navbar-nav .nav-link::before { inset-inline: 0.45rem; }
 }
 
-// Mobile Menu
-.navbar-collapse {
-    @media (max-width: 767px) {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 280px;
-        height: 100vh;
-        background: linear-gradient(180deg, $dark-bg, #0a0a0a);
-        padding: 80px 20px 20px;
-        transition: right $transition-speed ease;
-        z-index: 1050;
-        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-
-        [dir="rtl"] & {
-            right: auto;
-            left: -100%;
-            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
-        }
-
-        &.show {
-            right: 0;
-
-            [dir="rtl"] & {
-                left: 0;
-            }
-        }
-
-        .navbar-nav {
-            flex-direction: column;
-            width: 100%;
-            gap: 0.5rem;
-        }
-
-        .nav-link {
-            width: 100%;
-            justify-content: flex-start;
-            padding: 1rem 1.5rem;
-            border-radius: 15px;
-
-            &::before {
-                display: none;
-            }
-        }
-
-        .nav-actions {
-            flex-direction: column;
-            width: 100%;
-            margin-left: 0;
-            margin-right: 0;
-            gap: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .search-container {
-            width: 100%;
-            margin-right: 0;
-            margin-bottom: 1rem;
-
-            &.active input {
-                width: 100%;
-            }
-        }
-    }
-}
-
-// Animations
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4);
-    }
-    50% {
-        box-shadow: 0 0 0 10px rgba(96, 165, 250, 0);
-    }
-}
-
-// RTL Support
-[dir="rtl"] {
-    .nav-link::before {
-        left: auto;
-        right: 50%;
-        transform: translateX(50%);
-    }
-
-    .nav-link:hover::before,
-    .nav-link.active::before {
-        transform: translateX(50%);
-    }
-
-    .nav-actions {
-        margin-left: 0;
-        margin-right: 1rem;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }

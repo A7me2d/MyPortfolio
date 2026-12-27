@@ -1,6 +1,8 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs';
+import { RouterModule } from '@angular/router';
+import { filter, Subscription } from 'rxjs';
 import { TranslationService } from '../services/translation.service';
 
 interface NavItem {
@@ -11,6 +13,9 @@ interface NavItem {
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, RouterModule],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss' ,'./navbar.component2.scss']
 })
@@ -21,6 +26,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
   isSearchActive = false;
   isDarkMode = true;
   currentLang = 'en';
+  private langSubscription?: Subscription;
+  private readonly routerSubscription: Subscription;
+
+  @ViewChild('menuToggle') private menuToggle?: ElementRef<HTMLButtonElement>;
 
   navItems: NavItem[] = [
     { link: '/home', label: 'navbar.home', icon: 'fa-solid fa-house' },
@@ -32,28 +41,31 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   constructor(
     private router: Router,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private host: ElementRef<HTMLElement>
   ) {
     // Subscribe to router events to close mobile menu on navigation
-    this.router.events.pipe(
+    this.routerSubscription = this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.isCollapsed = true;
-    });
+    ).subscribe(() => this.setMenuOpen(false));
   }
 
   ngOnInit() {
     this.checkScreenSize();
-    this.loadSavedPreferences();
-    window.addEventListener('scroll', this.onScroll.bind(this));
+    this.langSubscription = this.translationService.lang$.subscribe(lang => {
+      this.currentLang = lang;
+    });
+    this.loadSavedTheme();
   }
 
   ngOnDestroy() {
-    window.removeEventListener('scroll', this.onScroll.bind(this));
+    this.langSubscription?.unsubscribe();
+    this.routerSubscription.unsubscribe();
+    this.setMenuOpen(false);
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
+  @HostListener('window:resize')
+  onResize() {
     this.checkScreenSize();
   }
 
@@ -63,18 +75,15 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   private checkScreenSize() {
-    const screenWidth = window.innerWidth;
-    this.isMobile = screenWidth < 768;
-    this.isCollapsed = screenWidth < 768;
+    const isMobile = window.innerWidth < 768;
+    // Phones fire resize when the address bar hides, so only react when the layout really changes.
+    if (isMobile === this.isMobile) return;
+    this.isMobile = isMobile;
+    this.setMenuOpen(false);
   }
 
-  private loadSavedPreferences() {
-    const savedLang = localStorage.getItem('preferredLang');
-    const savedTheme = localStorage.getItem('preferredTheme');
-
-    if (savedLang) {
-      this.switchLanguage(savedLang);
-    }
+  private loadSavedTheme() {
+    const savedTheme = this.readPreference('preferredTheme');
 
     if (savedTheme) {
       this.isDarkMode = savedTheme === 'dark';
@@ -83,11 +92,53 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   toggleMobileMenu() {
-    this.isCollapsed = !this.isCollapsed;
+    this.setMenuOpen(this.isCollapsed);
   }
 
   closeMobileMenu() {
-    this.isCollapsed = true;
+    this.setMenuOpen(false);
+  }
+
+  /** The router ignores links to the current page, so close the menu and go to the top here. */
+  onNavClick(link: string): void {
+    if (this.router.url.split(/[?#]/)[0] !== link) return;
+    this.closeMobileMenu();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  /** While the menu is open, the page behind it can't be scrolled, clicked or reached by keyboard. */
+  private setMenuOpen(open: boolean): void {
+    this.isCollapsed = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    const host = this.host.nativeElement;
+    for (const sibling of Array.from(host.parentElement?.children ?? [])) {
+      if (sibling !== host) sibling.toggleAttribute('inert', open);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (!this.isCollapsed && this.isMobile) {
+      this.closeMobileMenu();
+      this.menuToggle?.nativeElement.focus();
+    }
+  }
+
+  private readPreference(key: string): string | null {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  private savePreference(key: string, value: string): void {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Storage can be blocked by the browser; the choice then lasts for this visit only.
+    }
   }
 
   toggleSearch() {
@@ -115,7 +166,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
     this.applyTheme();
-    localStorage.setItem('preferredTheme', this.isDarkMode ? 'dark' : 'light');
+    this.savePreference('preferredTheme', this.isDarkMode ? 'dark' : 'light');
   }
 
   private applyTheme() {
@@ -123,11 +174,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   switchLanguage(lang: string) {
-    this.currentLang = lang;
-    document.documentElement.setAttribute('lang', lang);
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    localStorage.setItem('preferredLang', lang);
-    this.translationService.loadLanguage(lang);
+    const selectedLang = lang === 'ar' ? 'ar' : 'en';
+    this.savePreference('preferredLang', selectedLang);
+    this.translationService.loadLanguage(selectedLang);
   }
 
   t(key: string): string {

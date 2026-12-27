@@ -1,6 +1,10 @@
 # MyWeb
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.11.
+This project was originally generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.11.
+
+## Status
+
+The app runs on Angular 22 with standalone components and lazy routes. Unit tests, type checks and the production build pass. [ANGULAR_22_MIGRATION.md](./ANGULAR_22_MIGRATION.md) keeps the record of how the migration was planned.
 
 ## Development server
 
