@@ -1,6 +1,6 @@
 // The bar itself. The phone drawer is in navbar.component2.scss.
-$primary-color: rgb(96, 165, 250);
-$secondary-color: rgb(192, 132, 252);
+$primary-color: rgb(var(--accent));
+$secondary-color: rgb(var(--accent-2));
 $accent-gradient: linear-gradient(135deg, $primary-color, $secondary-color);
 $transition-speed: 0.25s;
 
@@ -18,12 +18,12 @@ $transition-speed: 0.25s;
     }
 
     &::before {
-        background: linear-gradient(to bottom, rgba(12, 16, 28, 0.86), rgba(12, 16, 28, 0));
+        background: linear-gradient(to bottom, rgb(var(--bar) / 0.86), rgb(var(--bar) / 0));
     }
 
     &::after {
-        border-bottom: 1px solid #9bbcff28;
-        background: rgba(12, 15, 26, 0.8);
+        border-bottom: 1px solid rgb(var(--ink) / 0.12);
+        background: rgb(var(--bar) / 0.8);
         backdrop-filter: blur(18px) saturate(1.3);
         opacity: 0;
     }
@@ -48,7 +48,7 @@ $transition-speed: 0.25s;
         font-size: 1.75rem;
         font-weight: 700;
         line-height: 1.2;
-        background: linear-gradient(135deg, #fff, $primary-color);
+        background: linear-gradient(135deg, rgb(var(--ink)), $primary-color);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -65,7 +65,7 @@ $transition-speed: 0.25s;
         -webkit-text-fill-color: $primary-color;
     }
 
-    &:hover .brand-text { filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5)); }
+    &:hover .brand-text { filter: drop-shadow(0 0 10px rgb(var(--accent) / 0.5)); }
 }
 
 .navbar-nav {
@@ -83,7 +83,7 @@ $transition-speed: 0.25s;
     min-height: 44px;
     padding: 0.5rem clamp(0.5rem, 1.6vw - 0.3rem, 1.1rem);
     border-radius: 25px;
-    color: #d5dbea;
+    color: rgb(var(--copy-strong));
     font-size: 1rem;
     font-weight: 600;
     white-space: nowrap;
@@ -91,7 +91,7 @@ $transition-speed: 0.25s;
 
     .nav-icon {
         width: 1.25em;
-        color: #97a3bf;
+        color: rgb(var(--faint));
         font-size: 0.9rem;
         text-align: center;
         transition: color $transition-speed ease;
@@ -111,8 +111,8 @@ $transition-speed: 0.25s;
     }
 
     &.active {
-        background: rgba(96, 165, 250, 0.14);
-        color: #fff;
+        background: rgb(var(--accent) / 0.14);
+        color: rgb(var(--ink));
     }
 
     &.active .nav-icon { color: $primary-color; }
@@ -135,7 +135,7 @@ $transition-speed: 0.25s;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    color: #d5dbea;
+    color: rgb(var(--copy-strong));
     font-size: 1.5rem;
     text-decoration: none;
     transition: color $transition-speed ease, background-color $transition-speed ease;
@@ -146,9 +146,9 @@ $transition-speed: 0.25s;
     align-items: center;
     gap: 0.25rem;
     padding: 0.2rem;
-    border: 1px solid #b4c9f23b;
+    border: 1px solid rgb(var(--ink) / 0.2);
     border-radius: 2rem;
-    background: #12182799;
+    background: rgb(var(--surface) / 0.6);
 }
 
 .lang-btn {
@@ -161,16 +161,16 @@ $transition-speed: 0.25s;
     border: 0;
     border-radius: 22px;
     background: transparent;
-    color: #d5dbea;
+    color: rgb(var(--copy-strong));
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: color $transition-speed ease, background-color $transition-speed ease;
 
-    // Dark text: white is too faint on this light gradient.
+    // Not --ink: white is too faint on the light gradients of the dark themes.
     &.active {
         background: $accent-gradient;
-        color: #101a35;
+        color: rgb(var(--on-accent));
     }
 }
 
@@ -185,7 +185,7 @@ $transition-speed: 0.25s;
 
 @media (hover: hover) {
     .navbar-nav .nav-link:hover {
-        color: #fff;
+        color: rgb(var(--ink));
 
         .nav-icon { color: $primary-color; }
         &::before { transform: none; }
@@ -193,8 +193,8 @@ $transition-speed: 0.25s;
 
     .github-link:hover,
     .lang-btn:hover:not(.active) {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        background: rgb(var(--ink) / 0.1);
+        color: rgb(var(--ink));
     }
 }
 
@@ -205,10 +205,10 @@ $transition-speed: 0.25s;
         top: calc(100% + 1.6rem);
         left: 50%;
         padding: 0.3rem 0.8rem;
-        border: 1px solid #9bbcff40;
+        border: 1px solid rgb(var(--ink) / 0.2);
         border-radius: 1rem;
-        background: #141a2c;
-        color: #fff;
+        background: rgb(var(--surface));
+        color: rgb(var(--ink));
         font-size: 0.8rem;
         font-weight: 600;
         white-space: nowrap;

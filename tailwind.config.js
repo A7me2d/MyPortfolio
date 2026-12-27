@@ -7,6 +7,15 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Named by role, not by shade: each theme in src/styles.scss gives these its own values.
+      colors: {
+        ...Object.fromEntries(
+          ['page', 'page-alt', 'surface', 'surface-2', 'ink', 'copy-strong', 'copy', 'faint',
+            'accent', 'accent-soft', 'accent-pale', 'accent-2', 'accent-3', 'on-accent']
+            .map(name => [name, `rgb(var(--${name}) / <alpha-value>)`])
+        ),
+        card: 'var(--card)',
+      },
       // Arabic letters are not in these display fonts, so they fall through to the site's normal font.
       fontFamily: {
         merienda: ['Merienda', '"Segoe UI"', 'Tahoma', 'sans-serif'],

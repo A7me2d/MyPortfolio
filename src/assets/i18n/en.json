@@ -14,6 +14,14 @@
     "resume": "Resume",
     "search": "Search..."
   },
+  "themes": {
+    "choose": "Choose a colour theme",
+    "midnight": "Midnight",
+    "emerald": "Emerald",
+    "sunset": "Sunset",
+    "rose": "Rose",
+    "light": "Light"
+  },
   "about": {
     "title": "About",
     "subtitle": "LEARN MORE ABOUT ME",

@@ -7,6 +7,8 @@
   // position: relative;
 }
 
+:host-context([data-theme='light']) .back { background-image: none; }
+
 .menu {
   position: relative;
   isolation: isolate;
@@ -24,7 +26,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 15px;
-  box-shadow: 0 0 0.8rem #60a5fa35, 0 0 1.5rem #c084fc26;
+  box-shadow: 0 0 0.8rem rgb(var(--accent) / 0.21), 0 0 1.5rem rgb(var(--accent-2) / 0.15);
   transition: box-shadow 300ms ease;
 
   // Darkens the bottom of the photo behind the social bar.
@@ -45,7 +47,7 @@
     z-index: 2;
     border: 1px solid transparent;
     border-radius: 15px;
-    background: linear-gradient(140deg, #85bdff, #605dfc 46%, #d3a1ff) border-box;
+    background: linear-gradient(140deg, rgb(var(--accent-soft)), rgb(var(--accent)) 46%, rgb(var(--accent-2))) border-box;
     mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0.8;
@@ -73,7 +75,7 @@
 
 @mixin portrait-active {
   .portrait-frame {
-    box-shadow: 0 0 1.1rem #60a5fa80, 0 0 2.1rem #c084fc59;
+    box-shadow: 0 0 1.1rem rgb(var(--accent) / 0.5), 0 0 2.1rem rgb(var(--accent-2) / 0.35);
 
     &::before,
     &::after {

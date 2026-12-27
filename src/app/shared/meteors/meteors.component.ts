@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
     <div class="meteors-container pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
       @for (meteor of meteors; track meteor.left) {
       <span
-        class="absolute -top-[5px] h-px w-px animate-meteor rounded-full bg-slate-400 before:absolute before:left-0 before:top-0 before:h-px before:w-[50px] before:bg-gradient-to-r before:from-slate-400 before:to-transparent before:content-['']"
+        class="absolute -top-[5px] h-px w-px animate-meteor rounded-full bg-faint before:absolute before:left-0 before:top-0 before:h-px before:w-[50px] before:bg-gradient-to-r before:from-faint before:to-transparent before:content-['']"
         [style.left.px]="meteor.left" [style.--meteor-time]="meteor.time + 's'" [style.--meteor-delay]="meteor.delay + 's'"></span>
       }
     </div>
