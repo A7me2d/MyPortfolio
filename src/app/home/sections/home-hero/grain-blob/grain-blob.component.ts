@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, effect, inject, viewChild } from '@angular/core';
-import { ThemeService } from '../../../shared/theme/theme.service';
+import { ThemeService } from '../../../../shared/theme/theme.service';
 import { BlobPlace, BlobPointer, GrainBlob, Rgb } from './grain-blob';
 import { SHAPES, sampleShape } from './grain-shapes';
 import { ShapeShow } from './shape-show';

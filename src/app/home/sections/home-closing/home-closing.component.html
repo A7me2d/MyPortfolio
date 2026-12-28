@@ -1,0 +1,14 @@
+<section class="container flex flex-col items-start pb-20 pt-6 lg:pb-32">
+  @for (line of lines; track line.text) {
+  <p data-aos="fade-up" [class]="line.place"
+    class="w-fit max-w-4xl text-balance bg-gradient-to-r from-accent-3 to-accent bg-clip-text py-2 font-merienda text-[clamp(1.6rem,4vw,3.25rem)] leading-snug text-transparent rtl:bg-gradient-to-l">
+    {{ line.text | t }}</p>
+  }
+  <div data-aos="fade-up" class="mx-auto mt-14 flex max-w-3xl flex-col items-center gap-8 text-center lg:mt-24">
+    <p class="m-0 text-pretty text-lg leading-relaxed text-copy-strong lg:text-xl lg:leading-relaxed">{{ 'home.digitalPassion' | t }}</p>
+    <a routerLink="/projects" appButton="outline">
+      {{ 'navbar.projects' | t }}
+      <i class="fa-solid fa-arrow-right rtl:-scale-x-100" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>

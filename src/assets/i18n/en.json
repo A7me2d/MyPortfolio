@@ -80,7 +80,52 @@
     "storyParagraph5": "I value clear requirements, reusable patterns, and interfaces that support the people using them.",
     "wowExperience": "Think of the last time you were really wowed by a digital experience.",
     "imagine": "No really, close your eyes and imagine it.",
-    "digitalPassion": "We ❤️ digital. We've spent our careers building it. Line by line, deliverable by deliverable and project by project. Take a look at our work and you'll see how we are helping our partners lay the groundwork for the future of digital."
+    "digitalPassion": "We ❤️ digital. We've spent our careers building it. Line by line, deliverable by deliverable and project by project. Take a look at our work and you'll see how we are helping our partners lay the groundwork for the future of digital.",
+    "role1": "Frontend Engineer",
+    "role2": "Angular Specialist",
+    "role3": "Creator of Openzero",
+    "social": "Social profiles"
+  },
+  "openzero": {
+    "label": "Personal project",
+    "summary": "One workspace for planning, building, and reviewing development tasks.",
+    "founder": "The Founder",
+    "founderAlt": "The original Openzero bot mascot",
+    "workflow": "Openzero workflow",
+    "stepList": "Openzero steps",
+    "releases": "Explore releases",
+    "skip": "Continue to the rest of Home",
+    "steps": {
+      "mission": {
+        "title": "Start with a mission",
+        "text": "Describe the work and the outcome you want to reach.",
+        "alt": "Openzero welcome screen with the product logo"
+      },
+      "plan": {
+        "title": "Plan",
+        "text": "Split the mission into tasks with clear responsibilities before implementation starts.",
+        "alt": "Core Brain in Openzero"
+      },
+      "build": {
+        "title": "Build",
+        "text": "Assign tasks to worker desks and bring implementation and reports back into one workspace.",
+        "alt": "Openzero Super Agent desks connected to Core Brain"
+      },
+      "review": {
+        "title": "Review",
+        "text": "Compare the result with the original task and review what still needs attention.",
+        "alt": "Openzero code editor beside its agent conversation panel"
+      },
+      "context": {
+        "title": "Carry context forward",
+        "text": "Keep project context and previous decisions in view when planning the next task.",
+        "alt": "Close-up of Core Brain in Openzero"
+      },
+      "mochi": {
+        "title": "Mochi",
+        "text": "Pair your phone with Openzero using a QR code and confirm the connection on your laptop."
+      }
+    }
   },
   "services": {
     "title": "Services",

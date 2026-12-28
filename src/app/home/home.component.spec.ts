@@ -20,7 +20,7 @@ describe('HomeComponent', () => {
         provideRouter([]),
         {
           provide: TranslationService,
-          useValue: { lang$: languageChanges.asObservable(), getTranslation: (key: string) => key }
+          useValue: { lang$: languageChanges.asObservable(), getTranslation: (key: string) => `${languageChanges.value} ${key}` }
         },
         { provide: ViewportScroller, useValue: { scrollToPosition: jasmine.createSpy('scrollToPosition') } }
       ]
@@ -35,7 +35,9 @@ describe('HomeComponent', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('app-home-hero')).not.toBeNull();
     expect(page.querySelector('app-openzero-story')).not.toBeNull();
-    expect(page.querySelector('#sectionthree')).not.toBeNull();
+    expect(page.querySelector('app-home-closing')).not.toBeNull();
+    // The Openzero section's "continue" link needs its target.
+    expect(page.querySelector('#home-story')).not.toBeNull();
     expect(page.querySelectorAll('h1').length).toBe(1);
     expect(TestBed.inject(ViewportScroller).scrollToPosition).toHaveBeenCalledWith([0, 0]);
   });
@@ -44,9 +46,10 @@ describe('HomeComponent', () => {
     languageChanges.next('ar');
     fixture.detectChanges();
 
-    const typing = (fixture.nativeElement as HTMLElement).querySelector('.typing-effect');
-    expect(typing?.getAttribute('dir')).toBe('rtl');
-    expect(typing?.textContent).toContain('مهندس واجهات أمامية');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('h1')?.textContent).toContain('ar home.iam');
+    expect(page.querySelector('app-typed-words')?.textContent).toContain('ar home.role1');
+    expect(page.querySelector('#home-story-title')?.textContent).toContain('ar home.storyTitle');
 
     fixture.destroy();
     expect(languageChanges.observed).toBeFalse();
