@@ -17,8 +17,7 @@ interface NavItem {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, RouterModule, ThemePickerComponent],
-  templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss' ,'./navbar.component2.scss']
+  templateUrl: './navbar.component.html'
 })
 export class NavbarComponent implements OnInit, OnDestroy {
   isCollapsed = true;

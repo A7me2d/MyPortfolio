@@ -53,7 +53,7 @@ describe('AppComponent', () => {
     expect(root.querySelector('router-outlet')).not.toBeNull();
     expect(root.querySelector('app-footer')).not.toBeNull();
 
-    const arabicToggle = Array.from(root.querySelectorAll<HTMLButtonElement>('.lang-btn'))
+    const arabicToggle = Array.from(root.querySelectorAll<HTMLButtonElement>('app-navbar [role=group] button[aria-pressed]'))
       .find(button => button.textContent?.includes('العربية'));
     expect(arabicToggle).toBeDefined();
     arabicToggle!.click();
@@ -65,7 +65,7 @@ describe('AppComponent', () => {
     }), 0));
     await fixture.whenStable();
 
-    expect(root.querySelector('.nav-link span')?.textContent?.trim()).toBe('الرئيسية');
+    expect(root.querySelector('#primary-navigation li span')?.textContent?.trim()).toBe('الرئيسية');
     expect(arabicToggle!.getAttribute('aria-pressed')).toBe('true');
     expect(TestBed.inject(TranslationService).getTranslation('navbar.home')).toBe('الرئيسية');
     expect(document.documentElement.lang).toBe('ar');
