@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ahmed Hany</title>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#60a5fa"/>
+    <stop offset="1" stop-color="#c084fc"/>
+  </linearGradient>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <!-- A and H, sharing the middle stem -->
+  <path d="M11 49 32 15v34M17.8 38H53M53 15v34" fill="none" stroke="#020617" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
