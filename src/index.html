@@ -15,7 +15,11 @@
   <meta name="twitter:description" content="Angular frontend development and Openzero, a personal AI-assisted development workspace built by Ahmed Hany.">
   <!-- Applies the saved theme before anything is drawn. ThemeService takes over from here. -->
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('preferredTheme') || 'midnight' } catch { }</script>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- The .ico is for browsers that cannot show the SVG. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Slackside+One&display=swap" rel="stylesheet">

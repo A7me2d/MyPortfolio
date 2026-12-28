@@ -1,0 +1,37 @@
+<!-- Light behind the blob (its own colour, then the theme's), then the blob itself. -->
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_30svh,rgb(var(--grain)/0.16),transparent_14rem),radial-gradient(circle_at_50%_30svh,rgb(var(--glow)/0.32),transparent_24rem)] lg:bg-[radial-gradient(circle_at_75%_51%,rgb(var(--grain)/0.16),transparent_24rem),radial-gradient(circle_at_75%_51%,rgb(var(--glow)/0.32),transparent_38rem)] lg:rtl:bg-[radial-gradient(circle_at_25%_51%,rgb(var(--grain)/0.16),transparent_24rem),radial-gradient(circle_at_25%_51%,rgb(var(--glow)/0.32),transparent_38rem)]" aria-hidden="true"></div>
+<app-grain-blob />
+<!-- On short phones the text reaches up over the blob. -->
+<div class="absolute inset-0 -z-10 hidden bg-page/60 max-lg:[@media(max-height:700px)]:block" aria-hidden="true"></div>
+
+<div class="container flex min-h-svh flex-col justify-end pb-14 pt-28 text-ink lg:justify-center">
+  <div data-aos="fade-up" data-aos-duration="1000" class="w-full">
+    <p class="m-0 font-slackside text-[clamp(2.25rem,5vw,4.375rem)] font-semibold leading-snug">
+      {{ 'home.welcome' | t }}
+      <span class="inline-block origin-[70%_70%] motion-safe:animate-wave" aria-hidden="true">👋</span>
+    </p>
+    <h1 class="m-0 font-merienda text-[clamp(2.1rem,5vw,3.125rem)] font-normal leading-snug">
+      {{ 'home.iam' | t }} <span class="text-accent">{{ 'home.name' | t }}</span>
+    </h1>
+    <!-- Decorative: the tagline below carries the same words for assistive technology. -->
+    <p class="m-0 font-merienda text-[clamp(1.6rem,4.2vw,3rem)] font-bold leading-snug" aria-hidden="true">
+      <app-typed-words [words]="roles()" />
+    </p>
+    <p class="m-0 max-w-2xl text-balance pt-3 font-slackside text-[clamp(1.25rem,2.4vw,2rem)] leading-normal">
+      {{ 'home.tagline' | t }}
+      <span class="inline-block motion-safe:animate-heartbeat" aria-hidden="true">❤️</span>
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-5">
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/projects" appButton="primary">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>{{ 'navbar.projects' | t }}
+        </a>
+        <a routerLink="/resume" appButton="outline">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>{{ 'navbar.resume' | t }}
+        </a>
+      </div>
+      <app-social-links [label]="'home.social' | t" />
+    </div>
+  </div>
+</div>

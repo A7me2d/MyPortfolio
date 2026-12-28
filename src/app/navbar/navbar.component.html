@@ -1,67 +1,88 @@
-<nav class="navbar navbar-expand-md navbar-dark fixed-top" [class.scrolled]="isScrolled"
+<!-- The bar's background sits on ::before (top of page) and ::after (scrolled): a blur on the nav itself
+     would trap the fixed drawer inside it. -->
+<nav class="fixed inset-x-0 top-0 z-[1030] py-4 before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bar/[0.86] before:to-bar/0 before:transition-opacity before:duration-[250ms] motion-reduce:before:transition-none after:absolute after:inset-0 after:-z-10 after:border-b after:border-ink/[0.12] after:bg-bar/80 after:backdrop-blur-[18px] after:backdrop-saturate-[1.3] after:transition-opacity after:duration-[250ms] motion-reduce:after:transition-none"
+    [class.before:opacity-0]="isScrolled" [class.after:opacity-0]="!isScrolled"
     [attr.aria-label]="currentLang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'">
-    <div class="container">
+    <div class="container mx-auto flex items-center justify-between gap-4 px-[clamp(0.75rem,2vw,1.25rem)]">
         <!-- Enhanced Brand -->
-        <a class="navbar-brand" routerLink="/home" (click)="onNavClick('/home')">
-            <span class="brand-text" dir="ltr">
-                <span class="brand-name">Ahmed</span>
-                <span class="brand-accent">Hany</span>
+        <a routerLink="/home" (click)="onNavClick('/home')"
+            class="group whitespace-nowrap rounded-lg py-[0.3125rem] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent">
+            <span dir="ltr"
+                class="flex items-center gap-1 bg-gradient-to-r from-ink to-accent bg-clip-text text-[1.75rem] font-bold leading-[1.2] text-transparent transition-[filter] duration-[250ms] motion-reduce:transition-none group-hover:drop-shadow-[0_0_10px_rgb(var(--accent)/0.5)] md:text-[1.45rem] min-[1200px]:text-[1.75rem]">
+                <span class="font-brand">Ahmed</span>
+                <span class="font-merienda text-accent">Hany</span>
             </span>
         </a>
 
         <!-- Enhanced Mobile Toggle -->
-        <button #menuToggle class="navbar-toggle-btn d-md-none" type="button" (click)="toggleMobileMenu()"
+        <!-- Stays above the open drawer so it can also close it. -->
+        <button #menuToggle type="button" (click)="toggleMobileMenu()"
+            class="group relative z-30 grid min-h-11 min-w-11 place-items-center rounded-xl p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent md:hidden"
             [attr.aria-label]="currentLang === 'ar' ? 'فتح أو إغلاق قائمة التنقل' : 'Toggle navigation menu'"
             aria-controls="primary-navigation"
             [attr.aria-expanded]="!isCollapsed && isMobile">
-            <span class="hamburger" [class.active]="!isCollapsed">
-                <span></span>
-                <span></span>
-                <span></span>
+            <span class="grid gap-[5px]">
+                <span class="h-[3px] w-[25px] rounded-[3px] bg-ink transition-transform duration-300 group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45 motion-reduce:transition-none"></span>
+                <span class="h-[3px] w-[25px] rounded-[3px] bg-ink transition-opacity duration-300 group-aria-expanded:opacity-0 motion-reduce:transition-none"></span>
+                <span class="h-[3px] w-[25px] rounded-[3px] bg-ink transition-transform duration-300 group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45 motion-reduce:transition-none"></span>
             </span>
         </button>
 
-        <!-- Enhanced Navigation -->
-        <div id="primary-navigation" class="navbar-collapse" [class.show]="!isCollapsed && isMobile"
+        <!-- Enhanced Navigation: a row in the bar, or a drawer on phones -->
+        <div id="primary-navigation"
+            class="flex max-md:fixed max-md:end-0 max-md:top-0 max-md:z-20 max-md:h-dvh max-md:w-[min(300px,86vw)] max-md:flex-col max-md:gap-4 max-md:overflow-y-auto max-md:overscroll-contain max-md:border-s max-md:border-ink/[0.12] max-md:bg-[linear-gradient(160deg,rgb(var(--surface-2)),rgb(var(--surface))_60%)] max-md:px-5 max-md:pb-5 max-md:pt-20 max-md:transition-[transform,visibility] max-md:duration-300 max-md:motion-reduce:transition-none max-md:short:gap-2 max-md:short:pb-3 max-md:short:pt-[4.25rem] md:grow md:items-center"
+            [ngClass]="isCollapsed ? 'max-md:invisible max-md:translate-x-full max-md:rtl:-translate-x-full' : 'max-md:shadow-[0_0_40px_rgb(0_0_0/0.6)]'"
             [attr.inert]="isMobile && isCollapsed ? '' : null">
             <!-- Search Bar -->
-            <!-- <div class="search-container" [class.active]="isSearchActive">
-                <input type="text" [placeholder]="t('navbar.search')" (keyup)="filterNavItems($event)">
-                <button class="search-toggle" (click)="toggleSearch()" aria-label="Search">
+            <!-- <div class="search-container flex items-center overflow-hidden rounded-full bg-white/10 max-md:mb-4 md:me-4">
+                <input type="text" class="bg-transparent text-[0.9rem] text-white outline-none transition-all duration-300 placeholder:text-white/50"
+                    [ngClass]="isSearchActive ? 'w-[200px] px-4 py-2' : 'w-0'" [placeholder]="t('navbar.search')" (keyup)="filterNavItems($event)">
+                <button class="flex h-10 w-10 items-center justify-center text-white/70 transition-colors hover:text-accent" (click)="toggleSearch()" aria-label="Search">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </div> -->
 
             <!-- Nav Links -->
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item" *ngFor="let item of navItems">
-                    <a class="nav-link" [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page"
-                        (click)="onNavClick(item.link)">
-                        <i class="nav-icon" [class]="item.icon" aria-hidden="true"></i>
+            <ul class="mx-auto flex items-center gap-[clamp(0.15rem,0.6vw,0.5rem)] max-md:w-full max-md:flex-none max-md:flex-col max-md:items-stretch max-md:gap-[0.35rem] max-md:short:grid max-md:short:grid-cols-[1fr_1fr]">
+                <li *ngFor="let item of navItems">
+                    <!-- ::before is the marker: an underline in the bar, a line on the leading edge in the drawer. -->
+                    <a [routerLink]="item.link" routerLinkActive ariaCurrentWhenActive="page"
+                        (click)="onNavClick(item.link)"
+                        class="group relative flex items-center whitespace-nowrap font-semibold text-copy-strong no-underline transition-colors duration-[250ms] motion-reduce:transition-none before:absolute before:scale-0 before:rounded-sm before:bg-gradient-to-r before:from-accent-2 before:to-accent before:transition-transform before:duration-[250ms] motion-reduce:before:transition-none aria-[current=page]:bg-accent/[0.14] aria-[current=page]:text-ink aria-[current=page]:before:scale-100 can-hover:hover:text-ink can-hover:hover:before:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent max-md:min-h-[52px] max-md:gap-[0.9rem] max-md:rounded-2xl max-md:px-4 max-md:py-3 max-md:text-[1.1rem] max-md:before:inset-y-[30%] max-md:before:start-0 max-md:before:w-[3px] max-md:short:min-h-12 max-md:short:px-3 max-md:short:py-2 max-md:short:text-base md:min-h-11 md:gap-2 md:rounded-full md:px-[0.55rem] md:py-2 md:text-[0.92rem] md:before:inset-x-[0.45rem] md:before:bottom-[5px] md:before:h-0.5 lg:px-[clamp(0.5rem,1.6vw_-_0.3rem,1.1rem)] lg:text-base lg:before:inset-x-[1.1rem]">
+                        <!-- Hidden on narrow tablets, where the longer Arabic labels need the room. -->
+                        <i [class]="item.icon" aria-hidden="true"
+                            class="w-[1.25em] text-center text-[1.05rem] text-faint transition-colors duration-[250ms] motion-reduce:transition-none group-aria-[current=page]:text-accent can-hover:group-hover:text-accent md:max-lg:hidden lg:text-[0.9rem]"></i>
                         <span>{{ t(item.label) }}</span>
                     </a>
                 </li>
             </ul>
 
             <!-- Right Actions -->
-            <div class="nav-actions">
+            <div
+                class="flex items-center max-md:mt-auto max-md:w-full max-md:flex-col max-md:items-stretch max-md:gap-3 max-md:border-t max-md:border-ink/10 max-md:pt-4 md:ms-[clamp(0.4rem,1vw,1rem)] md:gap-[clamp(0.4rem,1vw,1rem)]">
                 <app-theme-picker />
 
                 <!-- GitHub Link -->
-                <a href="https://github.com/A7me2d" class="github-link" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/A7me2d" target="_blank" rel="noopener noreferrer"
+                    class="group relative flex items-center text-[1.5rem] text-copy-strong no-underline transition-colors duration-[250ms] motion-reduce:transition-none can-hover:hover:bg-ink/10 can-hover:hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent max-md:h-12 max-md:gap-[0.9rem] max-md:rounded-2xl max-md:px-4 md:h-11 md:w-11 md:justify-center md:rounded-full"
                     [attr.aria-label]="currentLang === 'ar' ? 'ملف أحمد هاني على GitHub' : 'Ahmed Hany on GitHub'">
                     <i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span class="github-label" aria-hidden="true">{{ currentLang === 'ar' ? 'عرض على GitHub' : 'View on GitHub' }}</span>
+                    <!-- Beside the icon in the drawer; a tooltip under the bar on wider screens. -->
+                    <span aria-hidden="true"
+                        class="font-semibold max-md:text-base md:pointer-events-none md:absolute md:left-1/2 md:top-[calc(100%+1.6rem)] md:-translate-x-1/2 md:-translate-y-[0.35rem] md:whitespace-nowrap md:rounded-2xl md:border md:border-ink/20 md:bg-surface md:px-[0.8rem] md:py-[0.3rem] md:text-[0.8rem] md:text-ink md:opacity-0 md:transition-[opacity,transform] md:duration-[250ms] md:motion-reduce:transition-none md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">{{ currentLang === 'ar' ? 'عرض على GitHub' : 'View on GitHub' }}</span>
                 </a>
 
                 <!-- Language Toggle -->
-                <div class="lang-toggle" role="group"
+                <div role="group"
+                    class="inline-flex items-center gap-1 rounded-full border border-ink/20 bg-surface/60 p-[0.2rem]"
                     [attr.aria-label]="currentLang === 'ar' ? 'اختيار لغة الموقع' : 'Choose site language'">
-                    <button class="lang-btn" type="button" [class.active]="currentLang === 'ar'"
+                    <button type="button"
+                        class="flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-2 font-semibold text-copy-strong transition-colors duration-[250ms] motion-reduce:transition-none aria-pressed:bg-gradient-to-br aria-pressed:from-accent aria-pressed:to-accent-2 aria-pressed:text-on-accent can-hover:hover:aria-[pressed=false]:bg-ink/10 can-hover:hover:aria-[pressed=false]:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent max-md:flex-1 max-md:text-[0.95rem] md:text-[0.85rem]"
                         [attr.aria-pressed]="currentLang === 'ar'" (click)="switchLanguage('ar')">
                         <span>العربية</span>
                     </button>
-                    <button class="lang-btn" type="button" [class.active]="currentLang === 'en'"
+                    <button type="button"
+                        class="flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-2 font-semibold text-copy-strong transition-colors duration-[250ms] motion-reduce:transition-none aria-pressed:bg-gradient-to-br aria-pressed:from-accent aria-pressed:to-accent-2 aria-pressed:text-on-accent can-hover:hover:aria-[pressed=false]:bg-ink/10 can-hover:hover:aria-[pressed=false]:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent max-md:flex-1 max-md:text-[0.95rem] md:text-[0.85rem]"
                         [attr.aria-pressed]="currentLang === 'en'" (click)="switchLanguage('en')">
                         <span>English</span>
                     </button>
@@ -71,5 +92,6 @@
     </div>
 
     <!-- Mobile Backdrop -->
-    <div class="mobile-backdrop" [class.active]="!isCollapsed && isMobile" (click)="closeMobileMenu()"></div>
+    <div (click)="closeMobileMenu()" [ngClass]="isCollapsed ? 'invisible opacity-0' : ''"
+        class="fixed inset-0 z-10 bg-[rgb(4_6_14/0.65)] backdrop-blur-[4px] transition-[opacity,visibility] duration-300 motion-reduce:transition-none md:hidden"></div>
 </nav>

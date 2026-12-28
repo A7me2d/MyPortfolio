@@ -1,0 +1,24 @@
+<!-- The id is where the Openzero section's "continue" link goes. -->
+<section id="home-story" class="container scroll-mt-24 py-16 focus:outline-none lg:py-28" aria-labelledby="home-story-title" tabindex="-1">
+  <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+    <div>
+      <div data-aos="fade-up">
+        <h2 id="home-story-title"
+          class="m-0 text-balance font-merienda text-[clamp(1.9rem,3.6vw,2.9rem)] font-medium leading-tight text-ink rtl:leading-snug">
+          {{ 'home.storyTitle' | t }}
+        </h2>
+        <span class="mt-5 block h-1 w-24 rounded-full bg-gradient-to-r from-accent to-accent-2 rtl:bg-gradient-to-l" aria-hidden="true"></span>
+        <p class="mb-0 mt-7 text-xl leading-relaxed text-accent-pale lg:text-2xl lg:leading-relaxed">{{ 'home.storyParagraph1' | t }}</p>
+      </div>
+      <ul class="mb-0 mt-8 list-none divide-x-0 divide-y divide-solid divide-ink/10 p-0">
+        @for (item of highlights; track item.text) {
+        <li class="flex items-start gap-4 py-5" data-aos="fade-up">
+          <i class="w-6 flex-none pt-1.5 text-center text-lg text-accent" [class]="item.icon" aria-hidden="true"></i>
+          <p class="m-0 text-base leading-relaxed text-copy lg:text-lg lg:leading-relaxed">{{ item.text | t }}</p>
+        </li>
+        }
+      </ul>
+    </div>
+    <app-portrait-card class="mx-auto w-full max-w-xs lg:max-w-none" />
+  </div>
+</section>

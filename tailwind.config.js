@@ -1,3 +1,10 @@
+// Where the Openzero story on Home is a scroll scene: it has to fit below the fixed navbar, and visitors who
+// ask for less motion never get it.
+const scene = [
+  '(min-width: 992px) and (min-height: 600px)',
+  '(min-width: 768px) and (max-width: 991.98px) and (min-height: 900px)',
+].map(size => `${size} and (prefers-reduced-motion: no-preference)`).join(', ');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Bootstrap marks its utilities !important; without this it overrides same-named Tailwind classes.
@@ -11,13 +18,14 @@ module.exports = {
       colors: {
         ...Object.fromEntries(
           ['page', 'page-alt', 'surface', 'surface-2', 'ink', 'copy-strong', 'copy', 'faint',
-            'accent', 'accent-soft', 'accent-pale', 'accent-2', 'accent-3', 'on-accent']
+            'accent', 'accent-soft', 'accent-pale', 'accent-2', 'accent-3', 'on-accent', 'bar']
             .map(name => [name, `rgb(var(--${name}) / <alpha-value>)`])
         ),
         card: 'var(--card)',
       },
       // Arabic letters are not in these display fonts, so they fall through to the site's normal font.
       fontFamily: {
+        brand: ['"Franklin Gothic Medium"', '"Arial Narrow"', 'Arial', 'sans-serif'],
         merienda: ['Merienda', '"Segoe UI"', 'Tahoma', 'sans-serif'],
         slackside: ['"Slackside One"', '"Segoe UI"', 'Tahoma', 'sans-serif'],
       },
@@ -52,6 +60,21 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    ({ addVariant }) => {
+      // Touch screens keep a tapped link "hovered"; put this before hover: where that would show.
+      addVariant('can-hover', '@media (hover: hover)');
+      // Phones held sideways.
+      addVariant('short', '@media (max-height: 480px)');
+      // The `group` is hovered or has keyboard focus. Touch screens can't hover, so there it always applies.
+      addVariant('group-reveal', [':merge(.group):hover &', ':merge(.group):has(:focus-visible) &', '@media (hover: none)']);
+
+      // Later ones win: wide screens, then little width or height, then portrait tablets (one column).
+      addVariant('scene', `@media ${scene}`);
+      addVariant('scene-wide', `@media ${scene} { @media (min-width: 1200px) }`);
+      addVariant('scene-tight', `@media ${scene} { @media (max-width: 991.98px), (max-height: 820px) }`);
+      addVariant('scene-column', `@media ${scene} { @media (max-width: 991.98px) }`);
+    },
+  ],
 }
 

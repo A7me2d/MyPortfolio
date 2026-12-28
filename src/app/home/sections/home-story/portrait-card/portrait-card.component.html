@@ -1,0 +1,14 @@
+<div class="group relative isolate" appPortraitTilt>
+  <!-- The photo and its social bar tilt together. Only the bar takes the pointer, so the tilt never
+       moves the hover area out from under the cursor. -->
+  <div
+    class="pointer-events-none relative transition-transform duration-[450ms] ease-out motion-reduce:transition-none can-hover:motion-safe:group-hover:duration-[130ms] can-hover:motion-safe:group-hover:[transform:perspective(850px)_rotateX(var(--portrait-rotate-x,0deg))_rotateY(var(--portrait-rotate-y,0deg))_scale(1.04)]">
+    <!-- ::before darkens the photo behind the bar; ::after is the gradient edge. -->
+    <div
+      class="relative overflow-hidden rounded-[15px] shadow-[0_0_0.8rem_rgb(var(--accent)/0.21),0_0_1.5rem_rgb(var(--accent-2)/0.15)] transition-shadow duration-300 before:absolute before:inset-x-0 before:bottom-0 before:top-[45%] before:z-[1] before:bg-gradient-to-t before:from-[#0b0716d9] before:via-[#0b071666] before:via-45% before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 after:absolute after:inset-0 after:z-[2] after:rounded-[15px] after:border after:border-transparent after:opacity-80 after:transition-opacity after:duration-300 after:[background:linear-gradient(140deg,rgb(var(--accent-soft)),rgb(var(--accent))_46%,rgb(var(--accent-2)))_border-box] after:[mask:linear-gradient(#fff_0_0)_padding-box_exclude,linear-gradient(#fff_0_0)] group-reveal:shadow-[0_0_1.1rem_rgb(var(--accent)/0.5),0_0_2.1rem_rgb(var(--accent-2)/0.35)] group-reveal:before:opacity-100 group-reveal:after:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none motion-reduce:after:transition-none">
+      <img class="block w-full" src="assets/image/2.jpg" alt="Ahmed Hany" width="1242" height="1570" loading="lazy" decoding="async">
+    </div>
+    <app-social-links variant="portrait" [label]="'home.social' | t"
+      class="absolute inset-x-0 bottom-4 z-[3] mx-auto block w-fit rounded-full border border-[#ffffff2e] bg-[#140e22a6] p-1.5 opacity-0 shadow-[0_0.5rem_1.5rem_#00000066] backdrop-blur-[14px] transition-opacity duration-[250ms] [--links-shown:0] group-reveal:pointer-events-auto group-reveal:opacity-100 group-reveal:[--links-shown:1] motion-reduce:transition-none" />
+  </div>
+</div>
